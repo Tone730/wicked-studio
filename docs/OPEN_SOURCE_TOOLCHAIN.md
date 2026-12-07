@@ -4,9 +4,48 @@ This project is being expanded as a local-first creative editor. Prefer browser-
 
 ## Working now
 
+- The studio exposes 28 routes: 20 creative workspaces (including the root GIF studio), the dashboard, templates, help, changelog, the Image Converter, Project Library, Sprite Sheet Studio, Color Tools, Batch Processor, Font Viewer, Asset Browser, AI Playground, and Offline Status pages. `/dashboard` indexes them all and the command palette can open any of them.
+- Phase 2 adds six focused studios alongside the original editors: Collage, Logo Maker, Palette Studio, Poster Studio, QR Code Studio and Wallpaper Studio.
+- Phase 3 adds four utility studios: Sprite Sheet Studio, Color Tools, Batch Processor, and Font Viewer.
+- Phase 4 adds library and AI studios: Asset Browser (keyless image sources + local file management) and AI Playground (Ollama local LLMs, in-browser Transformers.js models).
 - The Design & Compositing workspace at `/design` is implemented with native SVG and Canvas/browser APIs.
 - It provides an editable artboard, image import, text and shape objects, freehand paths, layer selection/order/visibility, transforms, opacity, undo/redo, editable project JSON, and PNG export.
-- The existing GIF, pixel-art, typography, texture, and sound workspaces remain separate entry points.
+- The GIF, pixel-art, typography, texture, sound, ASCII art, and multi-track timeline workspaces remain separate, key-free entry points with deeper local project and export workflows.
+- A shared AppShell provides navigation, recent projects, command palette, shortcut panel, settings and theme controls to every routed page.
+- Recent Projects stores restorable project JSON in browser storage when the setting is enabled (bounded to about 1.5 MB per entry) and queues the selected project for the target workspace; oversized projects remain navigation-only shortcuts. Queues expire after two minutes, and disabling the setting clears stored projects and pending restores.
+- Media-bearing projects embed their source data in portable JSON: GIF/video frames, ASCII source frames, QR logos, wallpaper images, collage, pixel, sound, design and timeline. Saved work reopens without re-selecting source files.
+- `/projects` manages saved local entries: open, rename, delete, export, import and clear, with portable files mapped back to their workspace by format.
+- `/convert` performs local image resize/crop and PNG/JPEG/WebP encoding with Canvas, a batch queue, live preview and portable projects. No upload or image library is involved.
+- `/sprites` builds sprite sheets from frames or extracts frames from sheets with grid, padding, trim and live preview.
+- `/colors` provides WCAG contrast checking, color blindness simulation, palette extraction from images, and gradient building.
+- `/batch` queues images and applies a pipeline of resize, convert, rename, rotate, crop, watermark, and adjust operations.
+- `/fonts` loads local .ttf/.otf/.woff/.woff2 fonts, previews text, pairs fonts, browses glyphs, and exports CSS/HTML.
+- `/assets` browses keyless image sources (Unsplash Source, Lorem Picsum), imports local files, manages a persistent asset library in localStorage, and sends assets to other workspaces via the pending-project queue.
+- `/ai-playground` runs local LLMs via Ollama (if available), and in-browser Transformers.js models for text generation, image classification, captioning, and embeddings — fully offline after model cache.
+- `/image-optimizer` compresses/converts images to WebP/AVIF/JPEG/PNG with responsive srcset generation and batch processing.
+- `/ocr` extracts text from images/PDFs with Tesseract.js (100+ languages) using CDN-loaded WASM with graceful fallback.
+- `/patterns` is inspired by Meshic (meshic.app) — 16 procedural patterns (ASCII, Bayer dither, halftone, hex, LEGO, weave, plaid, checker, brick, triangle, cross, wave, cellular, mosaic, stripes, dots) rendered with Canvas.
+- `/effects` is inspired by ReactDrops (reactdrops.dev) — 14 effects (liquid glass orb, topographic flow, refracted text, chromatic button, bubbles, depth field, fluid typing, shape physics, terrain, fan gallery, glass slab, liquid logo, showcase pointer, fractal glass) implemented with plain CSS/Canvas (no copied source).
+- `/ascii` converts video to live ASCII art with seek-based frame capture and WebM recording; the Video → ASCII starter template queues the right settings.
+- Production routes include an error boundary, loading skeleton, sitemap and robots file; failed offline navigations fall back to `/offline`, which remembers the attempted destination for retry.
+
+## Local toolchain boundaries
+
+| Layer | Runs where | Boundary |
+|---|---|---|
+| Editing, rendering and preview | User's browser (Canvas, WebCodecs where available, Web Audio, SVG, IndexedDB) | No account, key, upload or hosted processing is required. Feature-detect advanced APIs and keep fallbacks. |
+| Project files | User's device or browser storage | Portable JSON/export files are the escape hatch; clearing site data removes browser-only autosaves. |
+| App hosting | Next.js App Router, deployed through the Cloudflare Workers/OpenNext adapter | The Worker serves routes and static assets only; heavy media work stays off the Worker. |
+| Optional AI | Replicate, only with an operator-supplied server-side token | Requests are validated, image proxying is allow-listed, credentials never reach the client, and local workflows stay available when it is off. |
+| Verification | Node 22 in CI plus `npm run verify` locally | Static checks run before and after the production build; no browser or network is needed for the static pass. |
+
+Do not move local media processing behind an API route, and do not add a client-side secret or a hard dependency on a remote provider. Libraries should be integrated through documented APIs; reference repositories stay references, not copied source.
+
+## Vendored local libraries
+
+Reviewed, permissively licensed code may be vendored when it keeps a feature local and avoids a new package dependency. The notice and license header must remain in the vendored file.
+
+- `lib/qrcode-generator.ts` is Kazuhiko Arase's `qrcode-generator` 1.4.4 (MIT), vendored from the published unpkg artifact. The UMD wrapper was removed in favor of an ES default export, a TypeScript `no-check` marker was added for the upstream JavaScript, and `lib/qr.ts` selects the library's UTF-8 byte mode before encoding. No QR service, CDN request or npm dependency is involved.
 
 ## Open-source projects to learn from
 
@@ -31,9 +70,24 @@ Do not copy source files, UI assets, templates, transition packs or branding wit
 | [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) | Optional local AI inference for background removal/upscaling/classification | MIT runtime; model weights have separate licenses and can be large |
 | [FFmpeg.wasm](https://github.com/ffmpegwasm/ffmpeg.wasm) | Compatibility fallback for media formats not handled by WebCodecs/Mediabunny | Wrapper and core have distinct licenses; some cores are GPL. Do not bundle until the exact core build and obligations are reviewed |
 
+## Optional AI policy
+
+AI generation is opt-in, not part of the local-first editing path. The Replicate-backed endpoint is disabled unless a server-side `REPLICATE_API_TOKEN` is configured; the `.env.example` and `.dev.vars.example` templates document that it is optional and only used for cloud AI mode. Remote providers therefore require an explicit key supplied by the operator, while every local workspace remains key-free and usable without an account or token.
+
+Prefer optional local models (for example ONNX Runtime Web with properly licensed model weights) for AI features and explain device-memory/download requirements when they apply.
+
 ## No-key API policy
 
-Core editing must never depend on a remote API. User media should stay in the browser by default. AI features should use optional local models (for example ONNX Runtime Web with properly licensed model weights), and should explain device-memory/download requirements. Any optional remote provider must be clearly marked as requiring a user-supplied key and must not block normal editing.
+Core editing must never depend on a remote API. User media should stay in the browser by default. Any optional remote provider must be clearly marked as requiring a user-supplied key and must not block normal editing.
+
+## PWA and offline notes
+
+- `public/manifest.webmanifest` declares Wicked Studio, standalone display, the `#0b0911` theme and SVG icons; it references only same-origin paths.
+- `components/PwaRegister.tsx` registers `/sw.js` after page load and treats registration failure as optional, so the editor is never blocked by offline support.
+- `public/sw.js` precaches shell routes, the manifest and bundled local assets. Navigations are network-first with a cached shell fallback; static assets are cache-first. It uses `skipWaiting`, `clients.claim` and versioned caches, and ignores non-GET and cross-origin requests. Failed uncached navigations message clients with `OFFLINE_NAVIGATE` and serve the cached `/offline` page.
+- Cache names are versioned with the release. Bump the version when cached shell or asset payloads change so stale instances are cleaned up on activation.
+- Offline mode covers previously visited app screens and bundled assets. Optional Replicate generation, live remote data and browser APIs with unavailable codecs are not made offline-capable by the service worker.
+- Keep external URLs out of the manifest and service worker: the point of this cache is a local-only, auditable shell, not third-party fetching.
 
 ## Compatibility and deployment notes
 

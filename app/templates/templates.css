@@ -1,0 +1,21 @@
+.templatesHero{max-width:1100px;margin:0 auto;padding:42px 5vw 28px}
+.templatesHero .eyebrow{font-size:10px;letter-spacing:2px;font-weight:800;color:var(--violet-light)}
+.templatesHero h1{font-size:clamp(30px,5vw,50px);letter-spacing:-2px;margin:8px 0 12px;line-height:1.1}
+.templatesHero h1 em{font-style:normal;color:var(--violet-light)}
+.templatesHero>p:not(.eyebrow){color:var(--label);line-height:1.65;max-width:700px;margin:0}
+.templatesGrid{max-width:1100px;margin:0 auto;padding:0 5vw 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--space-4)}
+.templateCard{display:flex;flex-direction:column;gap:10px;padding:20px;background:var(--surface-card);border:1px solid var(--border);border-radius:var(--radius-lg);min-width:0}
+.templateCard:hover{border-color:var(--border-bright);box-shadow:0 10px 30px -24px var(--violet)}
+.templateCardTop{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);flex-wrap:wrap}
+.templateCardTop span:first-child{font-size:10px;letter-spacing:1.3px;color:var(--violet-light)}
+.templateWorkspace{font-size:10px;color:var(--muted-dim)}
+.templateCard h2{font-size:18px;letter-spacing:-.3px;margin:0;color:var(--text)}
+.templateCard p{font-size:12px;line-height:1.6;color:var(--muted);margin:0}
+.templatePrompts{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 0;padding:0}
+.templatePrompts li{font-size:10px;color:var(--label);border:1px solid var(--border-soft);border-radius:99px;padding:4px 9px;background:var(--bg-soft)}
+.templateLink{margin-top:auto;display:inline-flex;align-items:center;gap:6px;align-self:flex-start;padding:9px 12px;border:1px solid var(--violet-dark);border-radius:var(--radius);background:var(--surface-raised);color:var(--accent-text);text-decoration:none;font-size:11px;font-weight:700}
+.templateLink span{font-size:14px}
+.templatesNote{max-width:1100px;margin:0 auto;padding:22px 5vw 44px;border-top:1px solid var(--border)}
+.templatesNote h2{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent-text);margin:0 0 8px}
+.templatesNote p{margin:0;color:var(--muted);font-size:12px;line-height:1.65;max-width:760px}
+@media(max-width:600px){.templatesHero{padding:30px 14px 22px}.templatesGrid{padding:0 14px 12px}.templatesNote{padding:20px 14px 36px}}

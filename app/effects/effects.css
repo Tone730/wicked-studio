@@ -1,0 +1,92 @@
+.effects-intro{padding:8px 0 20px;max-width:1100px}
+.effects-intro h1{font-size:clamp(26px,5vw,44px);margin:8px 0;letter-spacing:-1.5px}
+.effects-intro h1 em{color:var(--violet-light);font-style:normal}
+.effects-intro>p:not(.eyebrow){color:var(--label);line-height:1.6;max-width:720px}
+.effects-layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:start}
+.effects-panel,.effects-stage{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px;min-width:0}
+.effects-panel h2{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent-text);margin:18px 0 10px}
+.effects-panel h2:first-child{margin-top:0}
+.effects-list{display:grid;gap:6px}
+.effect-choice{display:grid;gap:2px;text-align:left;padding:9px 10px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface-card);color:var(--text-soft);cursor:pointer}
+.effect-choice strong{font-size:12px}
+.effect-choice small{font-size:10px;color:var(--muted-dim)}
+.effect-choice:hover{border-color:var(--violet-dark)}
+.effect-choice.active{border-color:var(--violet);background:var(--surface-selected)}
+.effect-field{display:grid;gap:6px;margin:12px 0;color:var(--label);font-size:11px}
+.effect-field span{display:flex;justify-content:space-between}
+.effect-field b{color:var(--text-soft)}
+.effect-field input[type=range]{width:100%;accent-color:var(--violet)}
+.effect-field input[type=color]{width:100%;height:34px;padding:3px;background:var(--surface-raised);border:1px solid var(--border-strong);border-radius:var(--radius-sm)}
+.effect-save{width:100%;margin-top:8px}
+.effects-stage-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.effects-stage-head>div{display:grid;gap:2px}
+.effects-stage-head strong{font-size:14px}
+.effects-stage-head small{font-size:10px;color:var(--muted)}
+.effects-preview{position:relative;min-height:340px;border:1px solid var(--border);border-radius:var(--radius);background:radial-gradient(circle at 50% 30%,var(--effect-b),var(--bg-deep) 70%);display:grid;place-items:center;overflow:hidden;padding:20px}
+.effects-preview canvas{max-width:100%;height:auto;border-radius:var(--radius-sm)}
+.effects-css{display:block;margin-top:12px;padding:10px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg-deep);color:var(--accent-text);font:11px var(--font-mono);word-break:break-all}
+.effects-status{font-size:11px;color:var(--muted);margin:10px 0 0;min-height:16px}
+
+/* Liquid glass orb */
+.fx-orb-wrap{position:relative;width:220px;height:220px;display:grid;place-items:center}
+.fx-orb{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0%,var(--effect-a) 32%,var(--effect-b) 68%,#12061f 100%);box-shadow:inset -14px -18px 40px rgba(0,0,0,.55),inset 10px 12px 30px rgba(255,255,255,.35),0 0 calc(50px * var(--effect-intensity)) var(--effect-b);animation:fx-orb-float calc(6s / var(--effect-speed)) ease-in-out infinite}
+.fx-orb-ring{position:absolute;border-radius:50%;border:1px solid var(--effect-a);opacity:.45;animation:fx-orb-spin calc(9s / var(--effect-speed)) linear infinite}
+.fx-orb-ring-a{width:200px;height:200px;border-right-color:transparent;border-bottom-color:transparent}
+.fx-orb-ring-b{width:220px;height:150px;animation-direction:reverse;animation-duration:calc(7s / var(--effect-speed))}
+@keyframes fx-orb-float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-12px) scale(1.03)}}
+@keyframes fx-orb-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+/* Refracted text */
+.fx-refract{position:relative;font-size:clamp(48px,10vw,96px);font-weight:900;letter-spacing:-4px;color:var(--text)}
+.fx-refract span{display:block}
+.fx-refract span+span{position:absolute;inset:0;mix-blend-mode:screen;pointer-events:none}
+.fx-refract span:nth-child(2){color:var(--effect-a);transform:translate(-3px,2px);animation:fx-refract-a calc(3s / var(--effect-speed)) ease-in-out infinite alternate}
+.fx-refract span:nth-child(3){color:var(--effect-b);transform:translate(3px,-2px);animation:fx-refract-b calc(3s / var(--effect-speed)) ease-in-out infinite alternate}
+@keyframes fx-refract-a{to{transform:translate(-7px,4px);opacity:.7}}
+@keyframes fx-refract-b{to{transform:translate(7px,-4px);opacity:.7}}
+
+/* Chromatic button */
+.fx-chromatic{padding:16px 28px;border:1px solid var(--effect-a);border-radius:999px;background:var(--surface-raised);color:var(--text);font-size:14px;font-weight:700;cursor:pointer;position:relative;transition:transform .2s,box-shadow .2s;animation:fx-chromatic-glow calc(4s / var(--effect-speed)) ease-in-out infinite}
+.fx-chromatic:hover{transform:translateY(-3px);box-shadow:calc(6px * var(--effect-intensity)) 0 0 var(--effect-a),calc(-6px * var(--effect-intensity)) 0 0 var(--effect-b)}
+.fx-chromatic:active{transform:translateY(1px)}
+@keyframes fx-chromatic-glow{0%,100%{box-shadow:0 0 8px var(--effect-a)}50%{box-shadow:0 0 22px var(--effect-b)}}
+
+/* Bubbles */
+.fx-bubbles{position:relative;width:100%;height:300px}
+.fx-bubbles span{position:absolute;bottom:-40px;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.9),var(--effect-a) 40%,var(--effect-b) 75%,transparent 100%);opacity:0;animation:fx-bubble-rise calc(7s / var(--effect-speed)) linear infinite}
+@keyframes fx-bubble-rise{0%{opacity:0;transform:translateY(0) scale(.6)}20%{opacity:.85}100%{opacity:0;transform:translateY(-360px) scale(1.15)}}
+
+/* Fluid typing */
+.fx-fluid{position:relative;display:grid;place-items:center;width:100%;height:300px;overflow:hidden;border-radius:var(--radius)}
+.fx-fluid::before,.fx-fluid::after{content:"";position:absolute;inset:-30%;background:radial-gradient(circle at 40% 45%,var(--effect-a),transparent 55%),radial-gradient(circle at 65% 60%,var(--effect-b),transparent 55%);filter:blur(28px);opacity:calc(0.5 * var(--effect-intensity));animation:fx-fluid-drift calc(9s / var(--effect-speed)) ease-in-out infinite alternate}
+.fx-fluid::after{animation-direction:reverse;animation-duration:calc(7s / var(--effect-speed))}
+.fx-fluid span{position:relative;z-index:1;font-size:clamp(34px,8vw,74px);font-weight:900;letter-spacing:-3px;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.5)}
+@keyframes fx-fluid-drift{from{transform:translate(-6%,-4%) scale(1)}to{transform:translate(6%,5%) scale(1.15)}}
+
+/* Fan gallery */
+.fx-fan{position:relative;width:100%;height:320px;display:flex;align-items:flex-end;justify-content:center}
+.fx-fan-card{position:relative;width:96px;height:150px;margin:0 -14px;border:1px solid var(--effect-a);border-radius:12px;background:linear-gradient(160deg,var(--effect-a),var(--effect-b));color:#fff;font-weight:800;cursor:pointer;transform-origin:bottom center;transform:rotate(calc((var(--i) - 3) * 9deg)) translateY(calc(abs(var(--i) - 3) * 6px));transition:transform .35s cubic-bezier(.2,.9,.3,1.2),box-shadow .3s;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.fx-fan-card:hover{transform:rotate(0deg) translateY(-26px) scale(1.08);box-shadow:0 18px 40px rgba(0,0,0,.55),0 0 24px var(--effect-a);z-index:5}
+.fx-fan-card span{position:absolute;inset:auto 0 12px;text-align:center}
+
+/* Glass slab logo */
+.fx-glass{width:180px;height:180px;display:grid;place-items:center;border-radius:26px;background:linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.4);box-shadow:inset 2px 2px 1px rgba(255,255,255,.6),inset -2px -2px 1px rgba(0,0,0,.35),0 20px 50px rgba(0,0,0,.5),0 0 calc(30px * var(--effect-intensity)) var(--effect-a);backdrop-filter:blur(6px);animation:fx-glass-float calc(5s / var(--effect-speed)) ease-in-out infinite}
+.fx-glass span{font-size:88px;font-weight:900;background:linear-gradient(135deg,#fff,var(--effect-a));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 4px 20px rgba(0,0,0,.2)}
+@keyframes fx-glass-float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(3deg)}}
+
+/* Liquid glass logo reveal */
+.fx-liquid{position:relative;padding:34px 44px;border-radius:18px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);backdrop-filter:blur(14px);overflow:hidden;box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 20px 50px rgba(0,0,0,.45)}
+.fx-liquid span{position:relative;z-index:2;font-size:clamp(28px,6vw,56px);font-weight:900;letter-spacing:-2px;color:#fff;background:linear-gradient(90deg,#fff,var(--effect-a),var(--effect-b),#fff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fx-liquid-reveal calc(5s / var(--effect-speed)) linear infinite}
+.fx-liquid i{position:absolute;top:-60%;left:-30%;width:40%;height:220%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:rotate(18deg);animation:fx-liquid-sweep calc(4s / var(--effect-speed)) ease-in-out infinite}
+@keyframes fx-liquid-reveal{to{background-position:300% 0}}
+@keyframes fx-liquid-sweep{0%{left:-40%}60%,100%{left:130%}}
+
+/* Showcase pointer */
+.fx-pointer{position:relative;width:100%;height:300px;display:grid;place-items:center;cursor:crosshair;border-radius:var(--radius);background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.04),transparent 60%)}
+.fx-pointer>span{font-size:13px;color:var(--muted);pointer-events:none}
+.fx-pointer i{position:absolute;left:var(--px,50%);top:var(--py,50%);width:26px;height:26px;border-radius:50%;background:radial-gradient(circle,#fff,var(--effect-a) 60%,transparent);box-shadow:0 0 24px var(--effect-a);pointer-events:none;opacity:0;transition:opacity .2s;transform:translate(-50%,-50%)}
+.fx-pointer:hover i{opacity:1}
+
+@media(prefers-reduced-motion:reduce){.fx-orb,.fx-orb-ring,.fx-refract span,.fx-chromatic,.fx-bubbles span,.fx-fluid::before,.fx-fluid::after,.fx-glass,.fx-liquid span,.fx-liquid i{animation:none!important}.effects-preview{background:var(--bg-deep)}}
+@media(max-width:900px){.effects-layout{grid-template-columns:1fr}.effects-panel{order:2}.effects-stage{order:1}}
+button:focus-visible,input:focus-visible{outline:2px solid var(--violet);outline-offset:2px}

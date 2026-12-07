@@ -1,0 +1,21 @@
+{
+  "id": "/",
+  "name": "Wicked Studio Creator Edition",
+  "short_name": "Wicked Studio",
+  "description": "A private, local-first creative workspace for GIFs, animation, ASCII art, pixel art, typography, textures, sound, collages, posters, palettes, logos, QR codes and wallpapers.",
+  "start_url": "/dashboard",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b0911",
+  "theme_color": "#0b0911",
+  "orientation": "any",
+  "categories": ["graphics", "productivity", "entertainment"],
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

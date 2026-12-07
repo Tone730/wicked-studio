@@ -1,0 +1,42 @@
+/* Route-local upgrades for the typography studio. */
+.typographyApp .typographyTemplates {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
+  gap: 7px;
+  margin: 8px 0 4px;
+}
+
+.typographyApp .typographyTemplates button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 4px;
+  font-size: 10px;
+  text-transform: capitalize;
+}
+
+.typographyApp .typographyTemplates button[aria-pressed="true"] {
+  border-color: #d8b4fe;
+  background: #4c3378;
+}
+
+.typographyApp .typographyThumb {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 38px;
+  border-radius: 4px;
+  background: #171020;
+  color: #e9d5ff;
+  font-weight: 900;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.typographyApp .thumbTitle { border-left: 3px solid #c4b5fd; }
+.typographyApp .thumbCaption { border-block: 3px solid #8b5cf6; font-size: 12px; }
+.typographyApp .thumbBadge { border-radius: 999px; border: 1px solid #d8b4fe; }
+.typographyApp .thumbQuote { font-family: Georgia, serif; font-style: italic; font-size: 16px; }
+
+.typographyApp .pixelTools h3 { margin-top: 14px; }

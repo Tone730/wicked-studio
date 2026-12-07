@@ -1,0 +1,26 @@
+.poster-shell{min-height:100vh;background:radial-gradient(ellipse at 40% -20%,#38204f,#100d18 55%,#0b0911);color:#f0ebf8;font:13px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.poster-shell *{box-sizing:border-box}
+.poster-shell button,.poster-shell input,.poster-shell select,.poster-shell textarea{font:inherit}
+.poster-shell button{border:1px solid #453653;border-radius:8px;background:#211a2b;color:#e9e0f4;padding:8px 10px;cursor:pointer;font-size:12px}
+.poster-shell button:hover:not(:disabled){border-color:#a78bfa}
+.poster-shell .primary{background:#6d28d9;border-color:#7c3aed;color:#fff;font-weight:700}
+.poster-layout{display:grid;grid-template-columns:330px minmax(0,1fr);gap:16px;padding:20px 5vw 30px}
+.poster-panel,.poster-stage{background:#14111d;border:1px solid #30253d;border-radius:12px;padding:16px;min-width:0}
+.poster-panel h3{margin:2px 0 12px;font-size:10px;letter-spacing:1.5px;color:#cbb8ff}
+.poster-panel label{display:grid;gap:6px;margin:10px 0;color:#bdb1ca;font-size:11px}
+.poster-panel input,.poster-panel select,.poster-panel textarea{width:100%;background:#211a2b;color:#eee;border:1px solid #453653;border-radius:7px;padding:8px}
+.poster-panel input[type=color]{height:34px;padding:2px}
+.poster-panel input[type=range]{accent-color:#8b5cf6;padding:0;border:0;background:transparent}
+.poster-panel textarea{resize:vertical;min-height:56px}
+.poster-row{display:flex;gap:8px;flex-wrap:wrap}
+.poster-row button{flex:1}
+.poster-layers{max-height:180px;overflow:auto;border:1px solid #30253d;border-radius:8px;padding:6px;background:#100d17}
+.poster-layer{display:flex;gap:6px;align-items:center;margin:4px 0}
+.poster-layer button:first-child{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.poster-layer.active button:first-child{border-color:#a78bfa;background:#392653}
+.poster-stage{display:flex;flex-direction:column;gap:10px}
+.poster-stage-head{display:flex;justify-content:space-between;gap:10px;color:#cbb8ff;font-size:11px;letter-spacing:1px}
+.poster-canvas-wrap{flex:1;min-height:420px;display:flex;align-items:center;justify-content:center;padding:12px;background:repeating-conic-gradient(#24202c 0% 25%,#181520 0% 50%) 50%/20px 20px;border:1px solid #30253d;border-radius:10px;overflow:auto}
+.poster-canvas-wrap canvas{max-width:100%;height:auto;display:block;box-shadow:0 10px 30px #0008}
+.poster-status{font-size:11px;color:#a99bb7;min-height:16px;margin:0}
+@media(max-width:900px){.poster-layout{grid-template-columns:1fr;padding:16px}}

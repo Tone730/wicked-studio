@@ -1,3 +1,59 @@
 "use client";
-const tools=[{name:"ASCII Art & Video",tag:"Image & video",desc:"Convert photos and video into live ASCII art with custom character ramps, density, tone, color modes, dithering and PNG, TXT or video export.",href:"/ascii",status:"New local editor"}, {name:"Multi-track Timeline",tag:"Video & animation",desc:"Arrange video, audio, images and text on separate tracks. Drag clips, trim edges, split at the playhead, adjust timing and save timeline layouts.",href:"/timeline",status:"New editing workspace"}, {name:"Design & Compositing",tag:"New editor",desc:"A real interactive artboard with draggable layers, shapes, text, image import, freehand drawing, undo/redo and PNG/project export.",href:"/design",status:"Interactive workspace"}, {name:"GIF Creator",tag:"Animation",desc:"Build animated GIFs from images, import existing GIFs, arrange frames and export.",href:"/",status:"Ready for local testing"},{name:"Video to GIF",tag:"Video",desc:"Trim a video clip, adjust frame rate and size, add captions and effects, export a GIF.",href:"/",status:"Available in main editor"},{name:"Motion Maker",tag:"Motion graphics",desc:"Generate editable pulse text, slide, orbit and particle animations.",href:"/",status:"Available in main editor"},{name:"Sprite Sheet Slicer",tag:"Game assets",desc:"Split a sprite sheet into a sequence of editable frames.",href:"/",status:"Available in main editor"},{name:"Pixel Art Studio",tag:"Pixel art",desc:"Draw with a pixel grid, pencil, eraser, line and fill tools, then export PNG.",href:"/pixel",status:"New workspace"},{name:"Typography & Logo",tag:"Design",desc:"Compose styled text with font, weight, outline, glow and alignment controls.",href:"/typography",status:"New workspace"},{name:"Texture Studio",tag:"Materials",desc:"Generate gradients, stripes, dots, checker patterns and noise textures.",href:"/texture",status:"New workspace"},{name:"Sound Design",tag:"Audio",desc:"Import audio, trim, adjust volume and playback rate, apply fades and export WAV.",href:"/sound",status:"New workspace"}];
-export default function Dashboard(){return <main className="pixelApp"><header className="pixelHeader"><a href="/">W</a><div><b>WICKED STUDIO</b><small>CREATOR EDITION · WORKSPACE</small></div><span>Desktop-first · Responsive</span></header><section className="pixelIntro"><p>YOUR CREATIVE WORKSPACE</p><h1>What are we <em>making today?</em></h1><span>Choose a studio. Your creative tools run in the browser, with local processing wherever supported.</span></section><section className="studioDashboard">{tools.map(t=><a className="studioCard" href={t.href} key={t.name}><small>{t.tag.toUpperCase()}</small><h2>{t.name}</h2><p>{t.desc}</p><span>{t.status} ↗</span></a>)}</section><footer>Wicked Studio Creator Edition · Workspaces currently available are listed here. Additional advanced studios are still under development.</footer></main>}
+import AppShell from "../../components/AppShell";
+import OnboardingChecklist from "../../components/OnboardingChecklist";
+
+const tools=[
+  {name:"ASCII Art & Video",tag:"Image & video",desc:"Convert photos and video into live ASCII art with custom character ramps, density, tone, color modes, dithering and PNG, TXT or video export.",href:"/ascii",status:"ASCII editor ready"},
+  {name:"Multi-track Timeline",tag:"Video & animation",desc:"Arrange video, audio, images and text on separate tracks. Drag clips, trim edges, split at the playhead, adjust timing and save timeline layouts.",href:"/timeline",status:"Timeline editor ready"},
+  {name:"Design & Compositing",tag:"New editor",desc:"A real interactive artboard with draggable layers, shapes, text, image import, freehand drawing, undo/redo and PNG/project export.",href:"/design",status:"Design editor ready"},
+  {name:"GIF Creator",tag:"Animation",desc:"Build animated GIFs from images, import existing GIFs, arrange frames and export.",href:"/",status:"GIF editor ready"},
+  {name:"Pixel Art Studio",tag:"Pixel art",desc:"Draw with a pixel grid, pencil, eraser, line and fill tools, then export PNG.",href:"/pixel",status:"Pixel editor ready"},
+  {name:"Typography & Logo",tag:"Design",desc:"Compose styled text with font, weight, outline, glow and alignment controls.",href:"/typography",status:"Typography editor ready"},
+  {name:"Texture Studio",tag:"Materials",desc:"Generate gradients, stripes, dots, checker patterns and noise textures.",href:"/texture",status:"Texture editor ready"},
+  {name:"Sound Design",tag:"Audio",desc:"Import audio, trim, adjust volume and playback rate, apply fades and export WAV.",href:"/sound",status:"Sound editor ready"},
+  {name:"Collage Maker",tag:"New workspace",desc:"Arrange photos into quick collage layouts with spacing, borders, and exports.",href:"/collage",status:"Workspace ready"},
+  {name:"Poster Designer",tag:"New workspace",desc:"Build bold poster layouts with text, shapes, and image composition.",href:"/poster",status:"Workspace ready"},
+  {name:"Palette Studio",tag:"New workspace",desc:"Generate, refine, and export color palettes for your projects.",href:"/palette",status:"Workspace ready"},
+  {name:"Logo Maker",tag:"New workspace",desc:"Prototype logo marks and wordmarks with editable vector-style controls.",href:"/logo",status:"Workspace ready"},
+  {name:"QR Studio",tag:"New workspace",desc:"Generate scannable QR codes with recovery levels, centered logos, and PNG/SVG output.",href:"/qr",status:"Workspace ready"},
+  {name:"Wallpaper Studio",tag:"New workspace",desc:"Design desktop and mobile wallpapers with gradients, patterns, and text.",href:"/wallpaper",status:"Workspace ready"},
+  {name:"Image Converter",tag:"Utility",desc:"Resize, crop and convert images to PNG, JPEG or WebP locally, with batch queue and portable projects.",href:"/convert",status:"Converter ready"},
+  {name:"Project Library",tag:"Library",desc:"Open, rename, export, import and remove saved local projects from one place.",href:"/projects",status:"Library ready"},
+  {name:"Sprite Sheet Studio",tag:"Animation",desc:"Build sprite sheets from frames or extract frames from sheets. Grid, padding, trim, and live preview.",href:"/sprites",status:"Sprite editor ready"},
+  {name:"Color Tools",tag:"Design",desc:"Contrast checker, color blindness simulator, palette extractor, and gradient builder.",href:"/colors",status:"Color tools ready"},
+  {name:"Batch Processor",tag:"Utility",desc:"Queue images and apply resize, convert, rename, rotate, crop, watermark, and adjust operations in a pipeline.",href:"/batch",status:"Batch editor ready"},
+  {name:"Font Viewer",tag:"Design",desc:"Load local fonts, preview text, pair fonts, browse glyphs, and export CSS/HTML.",href:"/fonts",status:"Font viewer ready"},
+  {name:"Asset Browser",tag:"Library",desc:"Browse free images from Unsplash/Picsum, import local files, save assets, and send to any workspace.",href:"/assets",status:"Asset browser ready"},
+  {name:"AI Playground",tag:"AI",desc:"Local LLM chat (Ollama), in-browser Transformers.js models, image classification, embeddings — no API keys.",href:"/ai-playground",status:"AI playground ready"},
+  {name:"Image Optimizer",tag:"Utility",desc:"Compress, resize and convert images to WebP/AVIF/JPEG/PNG with responsive srcset generation and batch processing.",href:"/image-optimizer",status:"Optimizer ready"},
+  {name:"OCR Workspace",tag:"Utility",desc:"Extract text from images and PDFs with Tesseract.js — 100+ languages, preprocessing, confidence overlay and batch OCR.",href:"/ocr",status:"OCR ready"},
+  {name:"Pattern Lab",tag:"Design",desc:"Meshic-inspired procedural patterns: ASCII, Bayer dithering, halftone, hex matrix, LEGO mosaic, weave and stripes.",href:"/patterns",status:"Pattern lab ready"},
+  {name:"Effects Lab",tag:"Design",desc:"ReactDrops-inspired interactive effects: liquid glass orb, topographic flow, refracted text, chromatic button and depth field.",href:"/effects",status:"Effects lab ready"},
+  {name:"Templates",tag:"Library",desc:"Start from reusable templates and presets across Wicked Studio workspaces.",href:"/templates",status:"Browse templates"},
+  {name:"Help & Docs",tag:"Support",desc:"Learn shortcuts, workflows, and troubleshooting for every studio tool.",href:"/help",status:"Open help"},
+  {name:"Changelog",tag:"Updates",desc:"See what's new, fixed, and improved in Wicked Studio.",href:"/changelog",status:"View updates"},
+];
+
+export default function Dashboard(){
+  return (
+    <AppShell title="Creator Dashboard" className="dashboard-shell">
+      <section className="pixelIntro">
+        <p>YOUR CREATIVE WORKSPACE</p>
+        <h1>What are we <em>making today?</em></h1>
+        <span>Choose a studio. Your creative tools run in the browser, with local processing wherever supported.</span>
+      </section>
+      <OnboardingChecklist />
+      <section className="studioDashboard stagger-children">
+        {tools.map((t, index)=>(
+          <a className="studioCard" href={t.href} key={t.name} style={{animationDelay: `${Math.min(index * 40, 600)}ms`}}>
+            <small>{t.tag.toUpperCase()}</small>
+            <h2>{t.name}</h2>
+            <p>{t.desc}</p>
+            <span>{t.status} ↗</span>
+          </a>
+        ))}
+      </section>
+      <footer style={{marginTop:24,color:"var(--muted-dim)",fontSize:10,textAlign:"center"}}>Wicked Studio Creator Edition · Every listed workspace is available locally, with no account or API key required.</footer>
+    </AppShell>
+  );
+}

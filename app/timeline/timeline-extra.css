@@ -1,0 +1,82 @@
+/* Route-local upgrades for the multi-track timeline editor. */
+.timelineApp .timelineKeys {
+  margin: 14px 18px 4px;
+  border: 1px solid #3c3050;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #1b1527, #17121f);
+  padding: 12px 14px;
+  color: #e8dff5;
+  font-size: 12px;
+}
+
+.timelineApp .timelineKeysHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  letter-spacing: .12em;
+}
+
+.timelineApp .timelineKeysHead b { color: #c4b5fd; font-size: 11px; }
+.timelineApp .timelineKeysHead span { color: #a99bb7; font-size: 11px; }
+
+.timelineApp .timelineKeysControls,
+.timelineApp .timelineKeyRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.timelineApp .timelineKeysControls { margin-bottom: 10px; }
+.timelineApp .timelineKeysControls label,
+.timelineApp .timelineKeyRow label { display: inline-flex; align-items: center; gap: 6px; }
+
+.timelineApp .timelineKeys select,
+.timelineApp .timelineKeys input {
+  background: #120e1b;
+  color: #f0e9ff;
+  border: 1px solid #4a3a63;
+  border-radius: 5px;
+  padding: 4px 6px;
+  font: inherit;
+}
+
+.timelineApp .timelineKeys input[type="number"] { width: 76px; }
+
+.timelineApp .timelineKeys button {
+  background: #3b2b58;
+  color: #f4edff;
+  border: 1px solid #6c50a1;
+  border-radius: 5px;
+  padding: 5px 10px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.timelineApp .timelineKeys button:hover { background: #513a78; }
+.timelineApp .timelineKeys button:focus-visible,
+.timelineApp .timelineKeys input:focus-visible,
+.timelineApp .timelineKeys select:focus-visible { outline: 2px solid #d8b4fe; outline-offset: 2px; }
+
+.timelineApp .timelineKeyList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 7px;
+  background: #120e1b;
+  border: 1px solid #332844;
+  color: #cbb8ff;
+  min-height: 36px;
+}
+
+.timelineApp .timelineKeyRow { justify-content: flex-start; }
+.timelineApp .timelineKeyRow + .timelineKeyRow { border-top: 1px dashed #382b4b; padding-top: 6px; }
+.timelineApp .timelineKeysHint { margin: 8px 0 0; color: #9d8fae; line-height: 1.5; }
+
+@media (max-width: 720px) {
+  .timelineApp .timelineKeys { margin: 10px; }
+  .timelineApp .timelineKeysControls { align-items: stretch; }
+}

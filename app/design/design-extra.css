@@ -1,0 +1,50 @@
+/* Route-local upgrades for the design & compositing workspace. */
+.designApp .designBlend,
+.designApp .designLock {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.designApp .designBlend select {
+  width: 100%;
+  background: #120e1b;
+  color: #f3ecff;
+  border: 1px solid #4a3a63;
+  border-radius: 5px;
+  padding: 5px 6px;
+  font: inherit;
+}
+
+.designApp .designLock {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.designApp .designLockedNote {
+  margin: 0;
+  padding: 7px 9px;
+  border-radius: 6px;
+  background: #3a2a18;
+  color: #ffd89b;
+  line-height: 1.4;
+}
+
+.designApp .layerRow button[title="Lock layer"],
+.designApp .layerRow button[title="Unlock layer"],
+.designApp .layerRow button[title="Duplicate layer"] {
+  flex: 0 0 auto;
+  min-width: 26px;
+}
+
+.designApp .layerRow button[title="Unlock layer"] {
+  background: #4d3815;
+  border-color: #c08b2e;
+}
+
+.designApp .designBlend select:focus-visible,
+.designApp .layerRow button:focus-visible {
+  outline: 2px solid #d8b4fe;
+  outline-offset: 2px;
+}

@@ -1,0 +1,4 @@
+# Optional. Used only by the opt-in cloud AI mode (Replicate) during local
+# Wrangler/OpenNext preview. Local workspaces remain key-free.
+# Do not put a real token in version control.
+REPLICATE_API_TOKEN=

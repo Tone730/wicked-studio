@@ -1,0 +1,21 @@
+.changelogHero{max-width:960px;margin:0 auto;padding:42px 5vw 28px}
+.changelogHero .eyebrow{font-size:10px;letter-spacing:2px;font-weight:800;color:var(--violet-light)}
+.changelogHero h1{font-size:clamp(30px,5vw,50px);letter-spacing:-2px;margin:8px 0 12px;line-height:1.1}
+.changelogHero h1 em{font-style:normal;color:var(--violet-light)}
+.changelogHero>p:not(.eyebrow){color:var(--label);line-height:1.65;max-width:720px;margin:0}
+.changelogHeroLinks{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:20px}
+.changelogHeroLinks a{display:inline-flex;align-items:center;padding:10px 14px;border:1px solid var(--border-strong);border-radius:var(--radius);color:var(--text);text-decoration:none;font-size:12px}
+.changelogHeroLinks a.primary{background:var(--violet-dark);border-color:var(--violet-bright);font-weight:700}
+.changelogList{max-width:960px;margin:0 auto;padding:0 5vw 18px;list-style:none;display:grid;gap:var(--space-4)}
+.changelogEntry{display:grid;grid-template-columns:52px minmax(0,1fr);gap:var(--space-3);align-items:start}
+.changelogMarker{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--violet-dark);background:var(--surface-selected);color:var(--accent-text);font:700 14px var(--font-mono)}
+.changelogCard{background:var(--surface-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px}
+.changelogCardHead{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-3);flex-wrap:wrap;margin-bottom:10px}
+.changelogCardHead h2{margin:0;font-size:19px;letter-spacing:-.4px;color:var(--text)}
+.changelogCardHead span{font-size:10px;letter-spacing:1.4px;color:var(--violet-light);border:1px solid var(--border-strong);border-radius:99px;padding:4px 9px}
+.changelogCard>p{margin:0 0 14px;color:var(--muted);font-size:12px;line-height:1.65}
+.changelogCard ul{margin:0;padding-left:18px;color:var(--label);font-size:12px;line-height:1.8}
+.changelogNote{max-width:960px;margin:0 auto 44px;padding:20px 5vw 0;border-top:1px solid var(--border)}
+.changelogNote h2{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent-text);margin:0 0 8px}
+.changelogNote p{color:var(--muted);font-size:12px;line-height:1.65;max-width:720px;margin:0}
+@media(max-width:600px){.changelogHero{padding:30px 14px 22px}.changelogList{padding:0 14px 12px}.changelogEntry{grid-template-columns:1fr;gap:8px}.changelogMarker{width:38px;height:38px;font-size:12px}.changelogNote{padding:20px 14px 0}}

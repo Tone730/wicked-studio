@@ -1,0 +1,22 @@
+.qr-shell{min-height:100vh;background:radial-gradient(ellipse at 40% -20%,#38204f,#100d18 55%,#0b0911);color:#f0ebf8;font:13px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.qr-shell *{box-sizing:border-box}
+.qr-shell button,.qr-shell input,.qr-shell select,.qr-shell textarea{font:inherit}
+.qr-shell button{border:1px solid #453653;border-radius:8px;background:#211a2b;color:#e9e0f4;padding:8px 10px;cursor:pointer;font-size:12px}
+.qr-shell button:hover:not(:disabled){border-color:#a78bfa}
+.qr-shell .primary{background:#6d28d9;border-color:#7c3aed;color:#fff;font-weight:700}
+.qr-layout{display:grid;grid-template-columns:340px minmax(0,1fr);gap:16px;padding:20px 5vw 30px}
+.qr-panel,.qr-stage{background:#14111d;border:1px solid #30253d;border-radius:12px;padding:16px;min-width:0}
+.qr-panel h3{margin:2px 0 12px;font-size:10px;letter-spacing:1.5px;color:#cbb8ff}
+.qr-panel label{display:grid;gap:6px;margin:10px 0;color:#bdb1ca;font-size:11px}
+.qr-panel input,.qr-panel textarea,.qr-panel select{width:100%;background:#211a2b;color:#eee;border:1px solid #453653;border-radius:7px;padding:8px}
+.qr-panel input[type=color]{height:34px;padding:2px}
+.qr-panel input[type=range]{accent-color:#8b5cf6;padding:0;border:0;background:transparent}
+.qr-panel textarea{min-height:90px;resize:vertical}
+.qr-row{display:flex;gap:8px;flex-wrap:wrap}
+.qr-row button{flex:1}
+.qr-stage{display:flex;flex-direction:column;gap:10px}
+.qr-canvas-wrap{flex:1;min-height:420px;display:flex;align-items:center;justify-content:center;padding:16px;background:repeating-conic-gradient(#24202c 0% 25%,#181520 0% 50%) 50%/20px 20px;border:1px solid #30253d;border-radius:10px;overflow:auto}
+.qr-canvas-wrap svg,.qr-canvas-wrap canvas{max-width:100%;height:auto;display:block;box-shadow:0 10px 30px #0008}
+.qr-status{font-size:11px;color:#a99bb7;min-height:16px;margin:0}
+.qr-warning{font-size:11px;color:#fcd34d;background:#3a2a12;border:1px solid #7c5a13;padding:10px;border-radius:8px;line-height:1.5}
+@media(max-width:900px){.qr-layout{grid-template-columns:1fr;padding:16px}}

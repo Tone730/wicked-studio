@@ -1,0 +1,32 @@
+/* Route-local upgrades for the texture & material studio. */
+.pixelApp .textureTileCard {
+  margin-top: 18px;
+  padding: 12px;
+  border: 1px solid #4a3a63;
+  border-radius: 8px;
+  background: #1b1527;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 420px;
+}
+
+.pixelApp .textureTileCard > b {
+  color: #cbb8ff;
+  font-size: 10px;
+  letter-spacing: .12em;
+}
+
+.pixelApp .textureTileCard > span {
+  color: #a99bb7;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.pixelApp .textureTilePreview {
+  width: min(100%, 360px);
+  height: auto;
+  border-radius: 6px;
+  border: 1px dashed #6c50a1;
+  background: #171323;
+}

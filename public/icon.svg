@@ -1,7 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg width="512" height="512" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <!-- ProductOS Origami Favicon -->
-  <path d="M4 32 L18 4 L32 32 Z" fill="#BBBBBB"/>
-  <path d="M18 4 L4 32 L18 32 Z" fill="#555555"/>
-  <path d="M18 4 L18 32 L32 4 Z" fill="#1A1A1A"/>
+<svg width="512" height="512" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title">
+  <title id="title">Wicked Studio</title>
+  <defs>
+    <linearGradient id="wicked" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b69aff"/>
+      <stop offset="1" stop-color="#6d28d9"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#100d19" stroke="#453653" stroke-width="2"/>
+  <path d="M10 16H18L24 40L32 20L40 40L46 16H54L43 50H37L32 34L27 50H21L10 16Z" fill="url(#wicked)"/>
+  <circle cx="50" cy="14" r="4" fill="#b69aff"/>
 </svg>

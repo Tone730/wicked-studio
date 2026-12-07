@@ -27,5 +27,9 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Type-check
         run: npx tsc --noEmit
+      - name: Verify static checks
+        run: npm run verify
       - name: Build Next.js app
         run: npm run build
+      - name: Re-verify after build
+        run: npm run verify

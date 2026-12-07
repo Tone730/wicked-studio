@@ -1,0 +1,30 @@
+.collage-shell{min-height:100vh;background:radial-gradient(ellipse at 40% -20%,#38204f,#100d18 55%,#0b0911);color:#f0ebf8;font:13px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.collage-shell *{box-sizing:border-box}
+.collage-shell button,.collage-shell input,.collage-shell select{font:inherit}
+.collage-shell button{border:1px solid #453653;border-radius:8px;background:#211a2b;color:#e9e0f4;padding:8px 10px;cursor:pointer;font-size:12px}
+.collage-shell button:hover:not(:disabled){border-color:#a78bfa}
+.collage-shell button:disabled{opacity:.45;cursor:not-allowed}
+.collage-shell .primary{background:#6d28d9;border-color:#7c3aed;color:#fff;font-weight:700}
+.collage-layout{display:grid;grid-template-columns:320px minmax(0,1fr);gap:16px;padding:20px 5vw 30px}
+.collage-panel,.collage-stage{background:#14111d;border:1px solid #30253d;border-radius:12px;padding:16px;min-width:0}
+.collage-panel h3{margin:2px 0 12px;font-size:10px;letter-spacing:1.5px;color:#cbb8ff}
+.collage-panel label{display:grid;gap:6px;margin:10px 0;color:#bdb1ca;font-size:11px}
+.collage-panel input[type=range]{width:100%;accent-color:#8b5cf6}
+.collage-panel input[type=color],.collage-panel input[type=number],.collage-panel select,.collage-panel input[type=file]{width:100%;background:#211a2b;color:#eee;border:1px solid #453653;border-radius:7px;padding:8px}
+.collage-panel input[type=color]{height:34px;padding:2px}
+.collage-row{display:flex;gap:8px;flex-wrap:wrap}
+.collage-row button{flex:1}
+.collage-list{max-height:220px;overflow:auto;border:1px solid #30253d;border-radius:8px;padding:6px;background:#100d17}
+.collage-item{display:flex;gap:8px;align-items:center;padding:6px;border-radius:6px}
+.collage-item.active{background:#392653}
+.collage-item img{width:42px;height:42px;object-fit:cover;border-radius:4px;background:#000}
+.collage-item div{min-width:0;flex:1}
+.collage-item b{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.collage-item small{color:#8f849b;font-size:10px}
+.collage-stage{display:flex;flex-direction:column;gap:10px}
+.collage-stage-head{display:flex;justify-content:space-between;gap:10px;color:#cbb8ff;font-size:11px;letter-spacing:1px}
+.collage-canvas-wrap{flex:1;min-height:420px;display:flex;align-items:center;justify-content:center;padding:12px;background:repeating-conic-gradient(#24202c 0% 25%,#181520 0% 50%) 50%/20px 20px;border:1px solid #30253d;border-radius:10px;overflow:auto}
+.collage-canvas-wrap canvas{max-width:100%;height:auto;display:block;box-shadow:0 10px 30px #0008}
+.collage-status{font-size:11px;color:#a99bb7;min-height:16px;margin:0}
+.collage-drop{border:1px dashed #796397;border-radius:8px;padding:10px;text-align:center;color:#bdb1ca;background:#1a1522;font-size:11px}
+@media(max-width:900px){.collage-layout{grid-template-columns:1fr;padding:16px}}

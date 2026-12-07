@@ -1,0 +1,49 @@
+/* Route-local upgrades for the pixel animation workspace. */
+.pixelApp .pixelFrameStrip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 6px 0;
+  max-height: 132px;
+  overflow-y: auto;
+}
+
+.pixelApp .pixelFrameStrip button {
+  min-width: 32px;
+  padding: 5px 7px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pixelApp .pixelFrameStrip button[aria-current="step"] {
+  background: #8b5cf6;
+  border-color: #d8b4fe;
+  color: #fff;
+}
+
+.pixelApp .pixelFrameActions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  margin-bottom: 8px;
+}
+
+.pixelApp .pixelFrameActions button { padding: 6px 4px; font-size: 11px; }
+
+.pixelApp .pixelOnion {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  opacity: .28;
+  mix-blend-mode: multiply;
+  image-rendering: pixelated;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.pixelApp .pixelCanvasWrap > [aria-hidden="true"] { z-index: 2; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pixelApp .pixelOnion { opacity: .18; }
+}

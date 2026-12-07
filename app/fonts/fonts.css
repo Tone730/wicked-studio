@@ -1,0 +1,484 @@
+/* Font Viewer Workspace */
+.fontsApp {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font: 13px var(--font-sans);
+}
+
+.fontsHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 14px 22px;
+  background: var(--bg-header);
+  border-bottom: 1px solid var(--border);
+}
+
+.fontsHeader > a {
+  color: var(--accent-text);
+  text-decoration: none;
+  font-size: 12px;
+}
+
+.fontsHeader > div {
+  display: grid;
+  gap: 4px;
+  letter-spacing: 2px;
+}
+
+.fontsHeader small {
+  font-size: 9px;
+  color: var(--muted);
+}
+
+.fontsHeader > span {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.fontsToolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 18px;
+  background: var(--surface-toolbar);
+  border-bottom: 1px solid var(--border);
+}
+
+.fontsToolbar > div {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.fontsToolbar button,
+.fontsPanel button {
+  font-size: 11px;
+  padding: 8px 10px;
+}
+
+.fontsToolbar button.active,
+.fontsPanel button.active {
+  border-color: var(--violet-light);
+  background: var(--surface-selected);
+}
+
+.fontsToolbar .primary {
+  background: var(--violet-dark);
+}
+
+.fontsLayout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr) 260px;
+  gap: 14px;
+  padding: 14px;
+  min-height: calc(100vh - 135px);
+}
+
+.fontsPanel,
+.fontsStage {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  min-width: 0;
+}
+
+.fontsPanel h3 {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: var(--accent-text);
+  margin: 4px 0 14px;
+}
+
+.fontsPanel label {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+  color: var(--label);
+  font-size: 11px;
+}
+
+.fontsPanel input:not([type="range"]):not([type="color"]):not([type="file"]),
+.fontsPanel select,
+.fontsPanel textarea {
+  min-width: 0;
+  width: 100%;
+  background: var(--surface-raised);
+  color: var(--input-text);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  padding: 7px;
+}
+
+.fontsPanel input[type="color"] {
+  height: 32px;
+  padding: 2px;
+}
+
+.fontsPanel input[type="range"] {
+  width: 100%;
+  accent-color: var(--violet);
+}
+
+.fontsPanel textarea {
+  min-height: 80px;
+  resize: vertical;
+  font-family: var(--font-mono);
+}
+
+.fontsPanel hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 18px 0;
+}
+
+.fontsPanel p {
+  font-size: 10px;
+  color: var(--muted-dim);
+  line-height: 1.6;
+}
+
+/* Font loader drop zone */
+.fontDropZone {
+  border: 2px dashed var(--border-dashed);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+  cursor: pointer;
+}
+
+.fontDropZone:hover,
+.fontDropZone:focus-within,
+.fontDropZone.dragActive {
+  border-color: var(--violet);
+  background: var(--surface-selected);
+  color: var(--text);
+}
+
+.fontDropZone input[type="file"] {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Loaded fonts list */
+.loadedFontsList {
+  display: grid;
+  gap: 8px;
+  max-height: 280px;
+  overflow: auto;
+}
+
+.loadedFontItem {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 10px;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 11px;
+}
+
+.loadedFontItemInfo {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.loadedFontItemName {
+  font-weight: 600;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.loadedFontItemMeta {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.loadedFontItemActions {
+  display: flex;
+  gap: 4px;
+}
+
+.loadedFontItemActions button {
+  padding: 4px 8px;
+  font-size: 10px;
+}
+
+/* Preview pane */
+.previewPane {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.previewPaneHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.previewPaneTitle {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: var(--accent-text);
+}
+
+.previewFontSelect {
+  min-width: 160px;
+  background: var(--surface-raised);
+  color: var(--input-text);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 11px;
+}
+
+.previewTextArea {
+  width: 100%;
+  min-height: 120px;
+  resize: vertical;
+  background: var(--surface-raised);
+  color: var(--input-text);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  padding: 10px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  transition: border-color var(--transition-fast);
+}
+
+.previewTextArea:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 2px;
+  border-color: var(--violet);
+}
+
+.previewRender {
+  flex: 1;
+  background: var(--bg-deep);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: var(--space-4);
+  overflow: auto;
+  min-height: 160px;
+}
+
+.previewRenderText {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Font pairing */
+.pairingGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+.pairingPane {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.pairingPaneLabel {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--accent-text);
+}
+
+.pairingPaneSelect {
+  background: var(--surface-raised);
+  color: var(--input-text);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 11px;
+}
+
+.pairingPanePreview {
+  flex: 1;
+  background: var(--bg-deep);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: var(--space-3);
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.pairingPreviewText {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.pairingActions {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  padding-top: var(--space-2);
+}
+
+/* Character map */
+.charMap {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+  gap: 4px;
+  max-height: 360px;
+  overflow: auto;
+  padding: var(--space-2);
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.charMapGlyph {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 16px;
+  color: var(--text);
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+  position: relative;
+}
+
+.charMapGlyph:hover,
+.charMapGlyph:focus-visible {
+  background: var(--surface-selected);
+  border-color: var(--violet);
+  transform: scale(1.1);
+  z-index: 1;
+  outline: none;
+}
+
+.charMapGlyph:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 2px;
+}
+
+.charMapGlyph::after {
+  content: attr(data-codepoint);
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 9px;
+  color: var(--muted);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-fast);
+  background: var(--surface);
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+}
+
+.charMapGlyph:hover::after {
+  opacity: 1;
+}
+
+/* Status line */
+.fontsStatus {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: 10px 14px;
+  background: var(--surface-toolbar);
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+
+.fontsStatusLive {
+  min-height: 14px;
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .fontsLayout {
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+  .fontsPanelRight {
+    display: none;
+  }
+}
+
+@media (max-width: 850px) {
+  .fontsLayout {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+  .fontsPanel {
+    order: 2;
+  }
+  .fontsStage {
+    order: 1;
+  }
+  .fontsPanelRight {
+    display: block;
+    order: 3;
+  }
+  .pairingGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 550px) {
+  .fontsHeader {
+    flex-wrap: wrap;
+    padding: 12px;
+  }
+  .fontsHeader > span {
+    width: 100%;
+    max-width: none;
+  }
+  .fontsToolbar {
+    flex-direction: column;
+    padding: 10px 12px;
+  }
+  .fontsToolbar > div {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .previewFontSelect {
+    min-width: 0;
+    flex: 1;
+  }
+}

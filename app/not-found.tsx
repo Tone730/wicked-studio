@@ -1,1 +1,25 @@
-export default function NotFound(){return <main style={{minHeight:"100vh",display:"grid",placeItems:"center",background:"#0b0911",color:"#f0ebf8",fontFamily:"system-ui"}}><div style={{textAlign:"center",padding:24}}><h1>Page not found</h1><p style={{color:"#a89bb8"}}>That Wicked Studio page does not exist.</p><a href="/" style={{color:"#b69aff"}}>Return to GIF Creator</a></div></main>}
+import Link from "next/link";
+import AppShell from "../components/AppShell";
+
+export default function NotFound() {
+  return (
+    <AppShell
+      title="PAGE NOT FOUND"
+      badge="404 · Workspace unavailable"
+      footer="Wicked Studio · Every tool runs locally in your browser · No account required"
+    >
+      <section className="notFound">
+        <div>
+          <h1>Nothing <em>wicked</em> here.</h1>
+          <p>That Wicked Studio page does not exist. Pick a workspace and keep creating.</p>
+          <div className="notFoundLinks">
+            <Link href="/">GIF Creator</Link>
+            <Link href="/dashboard">Dashboard</Link>
+            <Link href="/ascii">ASCII Studio</Link>
+            <Link href="/design">Design Studio</Link>
+          </div>
+        </div>
+      </section>
+    </AppShell>
+  );
+}

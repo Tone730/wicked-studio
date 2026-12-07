@@ -1,0 +1,183 @@
+import Link from "next/link";
+import AppShell from "../../components/AppShell";
+import "./changelog.css";
+
+const releases = [
+  {
+    title: "Bigger pattern & effect libraries + Video → ASCII",
+    tag: "EXPANSION",
+    body: "The Pattern Lab and Effects Lab grew substantially, and video-to-ASCII is now a first-class, discoverable workflow.",
+    items: [
+      "Pattern Lab now ships 16 procedural pattern types: ASCII, Bayer dither, halftone, hex matrix, LEGO mosaic, weave, stripes, dots, flannel plaid, checkerboard, bricks, triangles, cross stitch, waves, cellular/Voronoi and pixel mosaic.",
+      "Effects Lab now ships 14 live effects: liquid glass orb, topographic flow, refracted text, chromatic button, bubbles, depth field, fluid typing, shape physics, topographic terrain, fan gallery, glass slab logo, liquid glass logo, showcase pointer and fractal glass.",
+      "Both labs keep live colour/speed/intensity controls, copyable CSS and portable project save/restore.",
+      "Video → ASCII button and a dedicated starter template make converting video to live ASCII and WebM export easy to find.",
+    ],
+  },
+  {
+    title: "Phase 4: Asset Browser & AI Playground",
+    tag: "LIBRARY & AI",
+    body: "Two major new workspaces extend the studio with a unified asset library and local-first AI capabilities.",
+    items: [
+      "Asset Browser (/assets) — browse free images from Unsplash Source and Lorem Picsum (no API keys), import local files, manage a persistent asset library in localStorage, preview full-size with metadata, and send assets directly to Collage, Design, Poster, Wallpaper, or Sprites via the pending-project queue.",
+      "AI Playground (/ai-playground) — local LLM chat via Ollama (auto-detects models at localhost:11434), in-browser Transformers.js models for text generation (GPT-2, DistilGPT-2, TinyLlama), image classification (ViT), image captioning (GIT), and text embeddings (all-MiniLM-L6-v2) with semantic similarity — fully offline after initial model cache.",
+      "Both workspaces save/load portable .wickedproject files and restore via Recent Projects.",
+      "Shell navigation, command palette, dashboard, help guide, sitemap, PWA cache, and static verification updated for the new routes.",
+    ],
+  },
+  {
+    title: "Phase 3: Sprite sheets, color tools, batch processing & fonts",
+    tag: "CREATIVE TOOLS",
+    body: "Four new local-first creative utilities join the studio, each with portable project support and recent-project restore.",
+    items: [
+      "Sprite Sheet Studio builds sheets from frames or extracts frames from sheets with grid, padding, trim and live preview.",
+      "Color Tools provides WCAG 2.1 contrast checking, color blindness simulation (protanopia/deuteranopia/tritanopia/achromatopsia), palette extraction from images, and gradient builder (linear/radial/conic with CSS/SVG/PNG export).",
+      "Batch Processor queues images and applies a pipeline of resize, format convert, rename, rotate, crop, watermark, and adjust operations.",
+      "Font Viewer loads local .ttf/.otf/.woff/.woff2 fonts via FontFace API, previews text, pairs fonts, browses glyphs, and exports @font-face CSS + sample HTML.",
+      "All four workspaces save/load portable .wickedproject files and restore via Recent Projects.",
+      "Shell navigation, command palette, dashboard, help guide, sitemap and PWA cache updated for the new routes.",
+    ],
+  },
+  {
+    title: "Studio utilities & production polish",
+    tag: "EXPANSION",
+    body: "The studio now includes a project manager, a local image converter, a real offline fallback and the routing metadata a production app needs.",
+    items: [
+      "Project Library opens, renames, exports, imports and removes saved local projects from one place.",
+      "Image Converter resizes, crops and converts PNG, JPEG and WebP images locally with a batch queue and portable projects.",
+      "Offline navigations now open a cached status page that remembers the attempted route for retry.",
+      "Added root error and loading boundaries plus sitemap and robots routes.",
+      "Command palette, shell navigation and the dashboard expose every new utility.",
+    ],
+  },
+  {
+    title: "Functional completion pass",
+    tag: "RELIABILITY",
+    body: "The Phase 2 features were tightened so the visible controls do real work: QR output is now genuinely scannable, recent projects restore their data, and saved projects keep their media.",
+    items: [
+      "QR codes are encoded locally with a vendored MIT encoder and support L/M/Q/H recovery, UTF-8 content, quiet zones and centered logos.",
+      "Recent Projects stores restorable project JSON and opens the matching workspace with the saved state applied.",
+      "Portable projects now embed their media: GIF/video frames, ASCII source frames, QR logos, wallpaper images, collage, pixel, sound, design and timeline.",
+      "Recent restores expire after two minutes and invalid queued projects are discarded instead of replayed.",
+      "Turning off recent-project memory clears saved entries and pending restores; the Recent menu can also clear its list.",
+      "Starter templates now seed real editable projects in the matching workspace.",
+      "Typography curved text matches canvas measurements; Texture tiles wrap cleanly; Sound previews render processed audio before playback.",
+      "Pixel grid changes no longer erase artwork, and drawing is blocked during playback.",
+      "The global shortcut panel no longer conflicts with the ASCII editor's own help key.",
+      "Onboarding steps complete automatically when you open a workspace, use the palette, export and save.",
+    ],
+  },
+  {
+    title: "One global shell",
+    tag: "NAVIGATION",
+    body: "A shared app shell now frames every workspace with consistent branding, navigation and footer links, so moving between studios no longer means relearning the layout.",
+    items: [
+      "Unified header, workspace navigation and active-route highlighting.",
+      "Command palette plus global shortcuts for jumping between tools and actions.",
+      "Theme tokens and focus-visible states shared across the studio.",
+      "A helpful not-found page and dedicated help, templates and changelog routes.",
+    ],
+  },
+  {
+    title: "Six new workspaces",
+    tag: "CREATIVE TOOLS",
+    body: "Phase 2 adds six focused studios beside the original editors. Each one is a local, key-free entry point with its own route in the shell.",
+    items: [
+      "Collage Studio — arrange layered imagery into a single composition.",
+      "Logo Maker — build a mark with shapes, letters and local export.",
+      "Palette Studio — explore and save coordinated color schemes.",
+      "Poster Studio — lay out typography and imagery for print or social formats.",
+      "QR Code Studio — generate scannable codes with error correction and centered logos.",
+      "Wallpaper Studio — produce sized wallpapers from patterns and gradients.",
+    ],
+  },
+  {
+    title: "Deeper upgrades to the original editors",
+    tag: "WORKFLOWS",
+    body: "The established workspaces gained more control and clearer local project handling while keeping their existing, browser-only rendering paths.",
+    items: [
+      "GIF, video-to-GIF, motion and sprite workflows share frame editing and export conventions.",
+      "ASCII Art & Video gained richer presets and editable text output.",
+      "The multi-track timeline, design compositor, pixel art, typography, texture and sound editors continue to support local project files and exports.",
+      "Navigation between related tools is available from each workspace header.",
+    ],
+  },
+  {
+    title: "Installable, offline-capable PWA",
+    tag: "PLATFORM",
+    body: "Wicked Studio can be installed as a standalone app with an app manifest, matching icons and a same-origin service worker.",
+    items: [
+      "Manifest with Wicked Studio branding, standalone display and theme color #0b0911.",
+      "Network-first navigation keeps pages fresh; cache-first static assets make repeat loads fast.",
+      "Shell routes, icons and bundled encoder assets are cached locally for offline startup.",
+      "Safe service worker updates with skipWaiting, clients.claim and cache version cleanup.",
+    ],
+  },
+  {
+    title: "Hardened optional AI",
+    tag: "PRIVACY",
+    body: "AI generation remains the only remote feature and is still opt-in. The local-first path is unaffected when no key is configured.",
+    items: [
+      "Inputs and model choices are validated before a request is sent.",
+      "Only approved Replicate image URLs are proxied back to the browser.",
+      "Missing-token and provider failures surface as clear, non-blocking states.",
+      "Credentials stay server-side as platform secrets; no keys live in the client.",
+    ],
+  },
+];
+
+export default function ChangelogPage() {
+  return (
+    <AppShell
+      title="CHANGELOG"
+      badge="v0.2.1 · COMPLETION PASS"
+      footer={
+        <>
+          Wicked Studio Creator Edition · Need a hand? Read the <Link href="/help">help guide</Link>
+        </>
+      }
+    >
+      <section className="changelogHero">
+        <p className="eyebrow">RELEASE NOTES</p>
+        <h1>What shipped in <em>Phase 2 and the completion pass.</em></h1>
+        <p>
+          A plain-language summary of the v0.2.x work: a studio-wide shell, six new
+          workspaces, deeper editor upgrades, installable offline support, a safer
+          optional AI path and a pass that made the remaining placeholder behavior real.
+          No dates or commit hashes are recorded here.
+        </p>
+        <div className="changelogHeroLinks">
+          <Link className="primary" href="/dashboard">Explore the dashboard</Link>
+          <Link href="/templates">Try a starter</Link>
+        </div>
+      </section>
+
+      <ol className="changelogList">
+        {releases.map((release, index) => (
+          <li className="changelogEntry" key={release.title}>
+            <div className="changelogMarker" aria-hidden="true">{String(index + 1).padStart(2, "0")}</div>
+            <article className="changelogCard">
+              <div className="changelogCardHead">
+                <h2>{release.title}</h2>
+                <span>{release.tag}</span>
+              </div>
+              <p>{release.body}</p>
+              <ul>
+                {release.items.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+            </article>
+          </li>
+        ))}
+      </ol>
+
+      <section className="changelogNote">
+        <h2>Still local-first</h2>
+        <p>
+          None of these additions require an account or API key. Your media is
+          processed in the browser, projects are saved locally, and the optional
+          cloud AI mode stays off until an operator configures it.
+        </p>
+      </section>
+    </AppShell>
+  );
+}

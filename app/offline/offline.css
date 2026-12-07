@@ -1,0 +1,17 @@
+.offlineHero{max-width:900px;margin:0 auto;padding:48px 5vw 20px;text-align:center}
+.offlineHero .eyebrow{color:var(--violet-light)}
+.offlineHero h1{font-size:clamp(30px,5vw,52px);line-height:1.12;margin:8px 0 12px;letter-spacing:-1.5px}
+.offlineHero h1 em{color:var(--violet-light);font-style:normal}
+.offlineLead{color:var(--muted);font-size:14px;line-height:1.65;margin:0 auto;max-width:680px}
+.offlineRetry{display:flex;align-items:center;justify-content:center;gap:var(--space-3);flex-wrap:wrap;margin-top:var(--space-5)}
+.offlineRetry button{font-size:13px;padding:10px 16px}
+.offlineStatus{color:var(--label);font-size:12px;line-height:1.5;min-height:1em}
+.offlineGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--space-4);max-width:1100px;margin:0 auto;padding:12px 5vw 28px}
+.offlineCard{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:var(--space-5)}
+.offlineCard h2{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent-text);margin:0 0 var(--space-3)}
+.offlineCard p{color:var(--muted);font-size:13px;line-height:1.65;margin:0}
+.offlineCardMuted{border-style:dashed;border-color:var(--border-dashed);background:var(--surface-card)}
+.offlineLinks{display:flex;gap:var(--space-2);justify-content:center;flex-wrap:wrap;padding:0 5vw 48px}
+.offlineLinks a{display:inline-flex;align-items:center;padding:10px 14px;border:1px solid var(--violet-dark);border-radius:var(--radius);background:var(--surface-card);color:var(--accent-text);text-decoration:none;font-size:12px}
+.offlineLinks a:hover{background:var(--surface-selected);color:var(--text)}
+@media(max-width:600px){.offlineHero{padding-top:32px}.offlineCard{padding:var(--space-4)}}
