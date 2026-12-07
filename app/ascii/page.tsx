@@ -100,10 +100,10 @@ const DEFAULT_STATE: StudioState = {
   width: 100,
   cellAspect: 0.6,
   brightness: 0,
-  contrast: 1,
+  contrast: 1.15,
   gamma: 1,
   invert: false,
-  dither: "none",
+  dither: "floyd",
   colorMode: "off",
   colorSource: "original",
   palette: "vaporwave",
@@ -115,12 +115,14 @@ const DEFAULT_STATE: StudioState = {
   glowColor: "#00ffcc",
   hue: 0,
   pattern: "smooth",
-  patternStrength: 1,
+  patternStrength: 0.4,
   reverseRamp: false,
-  sharpness: 35,
+  sharpness: 25,
   supersample: 2,
   autoLevels: true,
-  densityMode: "measured",
+  // "measured" uses canvas glyph ink, unavailable during SSR, which caused a
+  // hydration mismatch in the ramp chips. Stable "manual" order is the default.
+  densityMode: "manual",
   saturate: false,
   format: "text",
   fontSize: 10,
@@ -128,7 +130,8 @@ const DEFAULT_STATE: StudioState = {
   fg: "#e8dcff",
   gradientStart: "#7c3aed",
   gradientEnd: "#22d3ee",
-  enabled: ["classic"],
+  // A 23-step ramp gives far smoother tonality than the 10-step classic ramp.
+  enabled: ["fine"],
   excluded: [],
   custom: "",
   dedupe: true,
@@ -246,7 +249,9 @@ const PRESETS: PresetMap = {
   "amber-crt": { width: 120, cellAspect: 0.55, dither: "bayer4", colorMode: "truecolor", colorSource: "palette", palette: "amber", pattern: "scanline", enabled: ["retro", "blocks", "classic"], contrast: 1.3, patternStrength: 1.3 },
 };
 
-const STATE_KEY = "wicked-ascii.state";
+// Bumped v2: old stored states used a coarse 10-glyph ramp with no dithering
+// and a measured ramp that broke hydration. Let those users get the new defaults.
+const STATE_KEY = "wicked-ascii.state.v2";
 const PRESET_KEY = "wicked-ascii.custom-presets";
 const PALETTE_KEY = "wicked-ascii.custom-palettes";
 const MAX_FRAMES = 150;
@@ -331,6 +336,9 @@ function glyphInk(ch: string) {
   const cached = inkCache.get(ch);
   if (cached !== undefined) return cached;
   let value = 0.5;
+  // Canvas glyph measurement is client-only. During SSR return a stable value
+  // so the character-ramp chips hydrate in the same order on both sides.
+  if (typeof document === "undefined") return value;
   try {
     const w = 30;
     const h = 50;
@@ -2976,6 +2984,14 @@ export default function AsciiStudio() {
                 <button className="mini" type="button" title="Create and share named colour palettes" onClick={() => setModal("palettes")}>Palettes</button>
               </div>
 
+              <div className="group-label" style={{ marginTop: 0 }}>Quality</div>
+              <div className="chipbar" style={{ marginBottom: 14 }}>
+                <button className="mini" type="button" title="Fast preview, lighter detail" onClick={() => patch({ width: 80, supersample: 1, dither: "bayer4", sharpness: 15 })}>Draft</button>
+                <button className="mini" type="button" title="Balanced detail and speed" onClick={() => patch({ width: 110, supersample: 2, dither: "floyd", sharpness: 25, contrast: 1.15 })}>Balanced</button>
+                <button className="mini" type="button" title="Highest detail, slower render" onClick={() => patch({ width: 150, supersample: 3, dither: "floyd", sharpness: 45, contrast: 1.2 })}>Fine</button>
+                <button className="mini" type="button" title="Restore recommended quality settings" onClick={() => patch({ ...DEFAULT_STATE })}>Reset</button>
+              </div>
+
               <Slider label="Columns" value={cfg.width} min={16} max={320} onChange={(v) => patch({ width: v })} />
               <Slider label="Char aspect" value={Math.round(cfg.cellAspect * 100)} min={30} max={100} format={(v) => (v / 100).toFixed(2)} onChange={(v) => patch({ cellAspect: v / 100 })} />
               <Slider label="Brightness" value={Math.round(cfg.brightness * 100)} min={-60} max={60} onChange={(v) => patch({ brightness: v / 100 })} />
@@ -2999,12 +3015,12 @@ export default function AsciiStudio() {
               <div className="row">
                 <label htmlFor="densityMode">Glyph density</label>
                 <select id="densityMode" style={{ width: 126 }} value={cfg.densityMode} onChange={(event) => patch({ densityMode: event.target.value })}>
-                  <option value="measured">Measured (best)</option>
-                  <option value="manual">Set order</option>
+                  <option value="manual">Ordered (stable)</option>
+                  <option value="measured">Measured (client)</option>
                 </select>
               </div>
               <div className="field-note">
-                Measured sorts every glyph by its real ink coverage, so the ramp stays tonally accurate. Sharpness restores detail lost when downscaling.
+                Ordered keeps the ramp consistent on first load. Measured sorts glyphs by real ink coverage for finer tonality, but is applied after load. Sharpness restores detail lost when downscaling.
               </div>
 
               <div className="group-label">Dithering</div>

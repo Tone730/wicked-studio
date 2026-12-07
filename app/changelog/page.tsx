@@ -4,6 +4,17 @@ import "./changelog.css";
 
 const releases = [
   {
+    title: "ASCII quality & first-load fix",
+    tag: "QUALITY",
+    body: "Measured the real render path (11ms compute, 24ms full update), removed a hydration failure that forced a full client re-render, and raised the default tonal quality.",
+    items: [
+      "Fixed a React hydration mismatch: the measured glyph-density mode used canvas ink during SSR, so the character ramp chips rendered in a different order on server and client and React discarded the whole tree.",
+      "ASCII now defaults to a 23-step fine ramp with Floyd-Steinberg dithering instead of a coarse 10-step ramp with no dithering — noticeably smoother gradients and less banding.",
+      "Default contrast, sharpness and pattern strength were retuned for cleaner output, and Draft / Balanced / Fine / Reset quality shortcuts were added.",
+      "Bumped the saved-state key so existing sessions pick up the better defaults instead of restoring stale settings.",
+    ],
+  },
+  {
     title: "Bigger pattern & effect libraries + Video → ASCII",
     tag: "EXPANSION",
     body: "The Pattern Lab and Effects Lab grew substantially, and video-to-ASCII is now a first-class, discoverable workflow.",
