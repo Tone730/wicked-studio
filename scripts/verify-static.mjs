@@ -72,7 +72,7 @@ const WORKSPACE_ROUTES = [
   "glyph-lab",
 ];
 
-const DOC_ROUTES = ["help", "changelog", "templates", "convert", "projects", "offline"];
+const DOC_ROUTES = ["help", "changelog", "templates", "convert", "projects", "offline", "cli"];
 const ALL_ROUTES = ["/", ...WORKSPACE_ROUTES.map((r) => `/${r}`), ...DOC_ROUTES.map((r) => `/${r}`)];
 
 // 1. Required route files.
@@ -382,6 +382,11 @@ check(eyeLab.includes("gazeSpeed") && eyeLab.includes("blinkRate") && eyeLab.inc
 check(eyeLab.includes("onPointerMove") && eyeLab.includes("onPointerDown"), "Eye studio must support mouse tracking and click reactions");
 const glyphLab = text(path("app/glyph-lab/page.tsx"));
 check(glyphLab.includes('id: "zoom"') && glyphLab.includes('id: "shake"') && glyphLab.includes('id: "kaleido"') && glyphLab.includes('id: "flip"'), "Glyph studio must include the expanded motion set");
+const cliSource = text(path("tools/wicked-cli/wicked_ascii.py"));
+check(cliSource.includes("animated") || cliSource.includes("--animate"), "CLI must support animation");
+check(cliSource.includes('"gif"') && cliSource.includes('"webp"') && cliSource.includes('"svg"'), "CLI must export GIF, WebP and SVG formats");
+check(cliSource.includes("watch") && cliSource.includes("floyd"), "CLI must support folder watching and dithering");
+check(existsSync(path("tools/wicked-cli/wicked.cmd")) && existsSync(path("tools/wicked-cli/README.md")), "CLI must ship a launcher and documentation");
 check(glyphLab.includes("usePendingProject(\"/glyph-lab\""), "Glyph studio must restore queued projects");
 check(/wicked-glyph-project/.test(glyphLab), "Glyph studio must save its own portable project format");
 check(glyphLab.includes("getUserMedia(") && glyphLab.includes("captureStream("), "Glyph studio must support camera capture and WebM recording");

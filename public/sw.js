@@ -38,6 +38,7 @@ const SHELL_ROUTES = [
   "/effects",
   "/eye-lab",
   "/glyph-lab",
+  "/cli",
 ];
 
 const STATIC_ASSETS = [

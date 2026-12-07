@@ -49,6 +49,10 @@ Reviewed, permissively licensed code may be vendored when it keeps a feature loc
 
 - `lib/qrcode-generator.ts` is Kazuhiko Arase's `qrcode-generator` 1.4.4 (MIT), vendored from the published unpkg artifact. The UMD wrapper was removed in favor of an ES default export, a TypeScript `no-check` marker was added for the upstream JavaScript, and `lib/qr.ts` selects the library's UTF-8 byte mode before encoding. No QR service, CDN request or npm dependency is involved.
 
+## Local CLI companion
+
+`tools/wicked-cli/wicked_ascii.py` is a Python 3.10+ / Pillow companion that renders any image as glyph art, batches folders, watches a directory, animates still images with 12 motion types, and exports TXT/HTML/PNG/JPG/WebP/SVG/animated GIF/animated WebP. `wicked.cmd` is a double-clickable Windows launcher. It writes `wicked-ascii-project` JSON that the browser app can reopen. No account, key or cloud service is involved.
+
 ## Keyless sources already integrated
 
 - Unsplash Source and Lorem Picsum for keyless image browsing in `/assets`.

@@ -31,6 +31,7 @@ const tools=[
   {name:"Effects Lab",tag:"Design",desc:"ReactDrops-inspired interactive effects: liquid glass orb, topographic flow, refracted text, chromatic button and depth field.",href:"/effects",status:"Effects lab ready"},
   {name:"Eye Studio",tag:"Generative",desc:"Glyph-rendered procedural eyes with iris fibres, blinking, gaze tracking, embers and bloom — drawn entirely on Canvas.",href:"/eye-lab",status:"Eye studio ready"},
   {name:"Glyph Motion Studio",tag:"Generative",desc:"Turn any image or camera frame into animated glyph art with wave, ripple, glitch, swirl and ember motion, then export WebM.",href:"/glyph-lab",status:"Glyph studio ready"},
+  {name:"Wicked CLI",tag:"Command line",desc:"Batch ASCII rendering, folder watching and animated GIF/WebP export from Python — no browser needed.",href:"/cli",status:"CLI ready"},
   {name:"Templates",tag:"Library",desc:"Start from reusable templates and presets across Wicked Studio workspaces.",href:"/templates",status:"Browse templates"},
   {name:"Help & Docs",tag:"Support",desc:"Learn shortcuts, workflows, and troubleshooting for every studio tool.",href:"/help",status:"Open help"},
   {name:"Changelog",tag:"Updates",desc:"See what's new, fixed, and improved in Wicked Studio.",href:"/changelog",status:"View updates"},

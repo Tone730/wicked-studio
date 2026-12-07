@@ -40,6 +40,7 @@ const workspaces = [
   { href: "/effects", label: "Effects" },
   { href: "/eye-lab", label: "Eye Studio" },
   { href: "/glyph-lab", label: "Glyph Motion" },
+  { href: "/cli", label: "CLI" },
   { href: "/templates", label: "Templates" },
   { href: "/help", label: "Help" },
   { href: "/changelog", label: "Changelog" },

@@ -62,6 +62,7 @@ const guides = [
       { href: "/effects", label: "Effects Lab" },
       { href: "/eye-lab", label: "Eye Studio" },
       { href: "/glyph-lab", label: "Glyph Motion Studio" },
+      { href: "/cli", label: "Wicked CLI" },
       { href: "/convert", label: "Image Converter" },
       { href: "/offline", label: "Offline Status" },
     ],

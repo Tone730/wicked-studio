@@ -33,6 +33,7 @@ const WORKSPACES: Action[] = [
   { id: "effects", label: "Effects Lab", href: "/effects", kind: "workspace" },
   { id: "eye-lab", label: "Eye Studio", href: "/eye-lab", kind: "workspace" },
   { id: "glyph-lab", label: "Glyph Motion Studio", href: "/glyph-lab", kind: "workspace" },
+  { id: "cli", label: "Wicked CLI (Python)", href: "/cli", kind: "workspace" },
   { id: "templates", label: "Templates", href: "/templates", kind: "workspace" },
   { id: "help", label: "Help", href: "/help", kind: "workspace" },
   { id: "changelog", label: "Changelog", href: "/changelog", kind: "workspace" },

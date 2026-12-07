@@ -4,6 +4,18 @@ import "./changelog.css";
 
 const releases = [
   {
+    title: "Wicked CLI: batch ASCII, animation and every export format",
+    tag: "COMMAND LINE",
+    body: "A local Python companion brings the glyph engine to your terminal with folder automation and all the file formats you asked for.",
+    items: [
+      "New tools/wicked-cli: convert images to TXT, HTML, PNG, JPG, WebP, SVG, animated GIF and animated WebP.",
+      "Twelve motion types turn a still picture into animated glyph art, with frame count and duration controls.",
+      "Batch glob conversion and folder watching for hands-free processing.",
+      "Project JSON is compatible with ASCII Studio in the browser app.",
+      "Windows launcher wicked.cmd and an in-app /cli guide with copyable recipes.",
+    ],
+  },
+  {
     title: "Full wallpaper effect set + more motions",
     tag: "EFFECTS",
     body: "Eye Studio now has the complete motion vocabulary from the procedural eye wallpapers, and Glyph Motion Studio gained four more motion types.",
