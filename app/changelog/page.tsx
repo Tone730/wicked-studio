@@ -4,6 +4,17 @@ import "./changelog.css";
 
 const releases = [
   {
+    title: "Full wallpaper effect set + more motions",
+    tag: "EFFECTS",
+    body: "Eye Studio now has the complete motion vocabulary from the procedural eye wallpapers, and Glyph Motion Studio gained four more motion types.",
+    items: [
+      "Eye Studio: mouse-tracked gaze with adjustable speed, click-to-blink-and-widen, heartbeat pulse, timed blinks with adjustable rate, glitch bursts, falling tears, sclera veins, lash edges, flame and falling code glyphs.",
+      "Every new eye effect is a toggle or slider, and all of them are saved in the portable JSON project.",
+      "Glyph Motion Studio added Zoom, Shake, Kaleido and Flip motions alongside the existing nine.",
+      "Both studios now save project files as plain .json that reopen inside the app.",
+    ],
+  },
+  {
     title: "Viewable exports, in-app gallery and wider motion",
     tag: "USABILITY",
     body: "Exports are now normal files you can open anywhere, plus a gallery inside the app so you can always find and view what you made.",

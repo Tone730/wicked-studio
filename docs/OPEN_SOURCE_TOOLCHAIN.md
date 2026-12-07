@@ -49,6 +49,14 @@ Reviewed, permissively licensed code may be vendored when it keeps a feature loc
 
 - `lib/qrcode-generator.ts` is Kazuhiko Arase's `qrcode-generator` 1.4.4 (MIT), vendored from the published unpkg artifact. The UMD wrapper was removed in favor of an ES default export, a TypeScript `no-check` marker was added for the upstream JavaScript, and `lib/qr.ts` selects the library's UTF-8 byte mode before encoding. No QR service, CDN request or npm dependency is involved.
 
+## Keyless sources already integrated
+
+- Unsplash Source and Lorem Picsum for keyless image browsing in `/assets`.
+- Ollama local models (optional, `localhost:11434`) and Hugging Face Transformers.js via CDN for `/ai-playground` — no account keys.
+- Tesseract.js and pdf.js via CDN for `/ocr`; models are cached in the browser after first use.
+- Google Fonts CSS and the local FontFace API for `/fonts` and `/font-playground`.
+- MCP (Model Context Protocol) is an agent-to-tool protocol, not a browser runtime dependency; it is intentionally not bundled into this app.
+
 ## Open-source projects to learn from
 
 These are reference implementations, not code copied into this repository:

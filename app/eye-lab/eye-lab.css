@@ -29,5 +29,7 @@
 .eye-canvas-wrap{min-height:420px;display:grid;place-items:center;overflow:auto;background:#050308;border:1px solid var(--border);border-radius:var(--radius);padding:10px}
 .eye-canvas-wrap canvas{max-width:100%;height:auto;image-rendering:pixelated;cursor:crosshair}
 .eye-status{font-size:11px;color:var(--muted);margin:12px 0 0;min-height:16px}
+.eye-hint{font-size:10px;color:var(--muted-dim);line-height:1.5;margin:12px 0 0;border-top:1px solid var(--border);padding-top:10px}
+.eye-canvas-wrap:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
 @media(max-width:900px){.eye-layout{grid-template-columns:1fr}.eye-panel{order:2}.eye-stage{order:1}}

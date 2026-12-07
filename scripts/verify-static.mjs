@@ -378,7 +378,10 @@ check(eyeLab.includes("usePendingProject(\"/eye-lab\""), "Eye studio must restor
 check(/wicked-eye-project/.test(eyeLab), "Eye studio must save its own portable project format");
 check(eyeLab.includes("putImageData(") && eyeLab.includes("buildAtlas("), "Eye studio must render glyphs locally on canvas");
 check(!/\bwindow\.(prompt|confirm|alert)\(/.test(eyeLab), "Eye studio must not use blocking browser dialogs");
+check(eyeLab.includes("gazeSpeed") && eyeLab.includes("blinkRate") && eyeLab.includes("codeRain") && eyeLab.includes("tears") && eyeLab.includes("glitch") && eyeLab.includes("beat"), "Eye studio must include the full wallpaper effect set");
+check(eyeLab.includes("onPointerMove") && eyeLab.includes("onPointerDown"), "Eye studio must support mouse tracking and click reactions");
 const glyphLab = text(path("app/glyph-lab/page.tsx"));
+check(glyphLab.includes('id: "zoom"') && glyphLab.includes('id: "shake"') && glyphLab.includes('id: "kaleido"') && glyphLab.includes('id: "flip"'), "Glyph studio must include the expanded motion set");
 check(glyphLab.includes("usePendingProject(\"/glyph-lab\""), "Glyph studio must restore queued projects");
 check(/wicked-glyph-project/.test(glyphLab), "Glyph studio must save its own portable project format");
 check(glyphLab.includes("getUserMedia(") && glyphLab.includes("captureStream("), "Glyph studio must support camera capture and WebM recording");

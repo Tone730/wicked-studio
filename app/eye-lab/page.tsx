@@ -18,6 +18,14 @@ type Settings = {
   blink: boolean;
   gaze: Gaze;
   glyphs: string;
+  gazeSpeed: number;
+  blinkRate: number;
+  glitch: boolean;
+  tears: boolean;
+  beat: boolean;
+  veins: boolean;
+  lashes: boolean;
+  codeRain: boolean;
 };
 
 const DEFAULT_SETTINGS: Settings = {
@@ -29,6 +37,14 @@ const DEFAULT_SETTINGS: Settings = {
   blink: true,
   gaze: "auto",
   glyphs: " .:-=+*#%@",
+  gazeSpeed: 1,
+  blinkRate: 3.6,
+  glitch: true,
+  tears: true,
+  beat: true,
+  veins: true,
+  lashes: true,
+  codeRain: false,
 };
 
 type EyeProject = { format: "wicked-eye-project"; version: 1; settings: Settings };
@@ -146,6 +162,7 @@ export default function EyeLabPage() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const settingsRef = useRef(settings);
   const pointerRef = useRef<{ x: number; y: number } | null>(null);
+  const glowBurstRef = useRef(false);
   settingsRef.current = settings;
 
   const applyProject = useCallback((raw: unknown): boolean => {
@@ -165,6 +182,7 @@ export default function EyeLabPage() {
     if (!ctx) return;
 
     let atlas = buildAtlas(settingsRef.current.glyphs);
+    const codeMasks = ["0", "1", "{", "}", "<", ">", "/", ";", "=", "+"].map(glyphMask);
     let lastGlyphs = settingsRef.current.glyphs;
     let cols = Math.max(40, Math.min(180, Math.floor(settingsRef.current.cols)));
     let rows = Math.max(16, Math.floor(cols * 0.56));
@@ -228,6 +246,13 @@ export default function EyeLabPage() {
       const s = settingsRef.current;
       t += dt * s.speed;
 
+      if (glowBurstRef.current) {
+        glowBurstRef.current = false;
+        wideT = 0;
+        blinkT = 0;
+        for (const p of particles) p.life = Math.min(p.max, p.life + 0.9);
+      }
+
       if (s.cols !== cols || s.glyphs !== lastGlyphs) {
         lastGlyphs = s.glyphs;
         atlas = buildAtlas(s.glyphs);
@@ -246,7 +271,7 @@ export default function EyeLabPage() {
         pointerY = clamp((pointer.y - 0.5) * 2, -1, 1) * 0.12;
       } else if (s.gaze === "auto") {
         const target = gazePoints[gazeStep % gazePoints.length];
-        const k = Math.min(1, dt * 2.2);
+        const k = Math.min(1, dt * 2.2 * s.gazeSpeed);
         pointerX += (target[0] - pointerX) * k;
         pointerY += (target[1] - pointerY) * k;
         if (Math.abs(pointerX - target[0]) < 0.01 && Math.abs(pointerY - target[1]) < 0.01) gazeStep++;
@@ -262,12 +287,18 @@ export default function EyeLabPage() {
         if ((nextBlink -= dt) <= 0 && blinkT < 0) blinkT = 0;
         if (blinkT >= 0 && (blinkT += dt) > 0.34) {
           blinkT = -1;
-          nextBlink = rand(2.5, 5.5);
+          nextBlink = rand(s.blinkRate * 0.7, s.blinkRate * 1.3);
         }
       } else {
         blinkT = -1;
       }
       const openness = blinkT < 0 ? 1 + 0.22 * wide : blinkT < 0.11 ? 1 - smooth(0, 0.11, blinkT) : smooth(0.13, 0.34, blinkT);
+      const beatPhase = (t % 1.1) / 1.1;
+      const beat = s.beat
+        ? Math.max(Math.exp(-Math.pow((beatPhase - 0.1) * 12, 2)), 0.6 * Math.exp(-Math.pow((beatPhase - 0.32) * 12, 2)))
+        : 0;
+      const beatScale = 1 + 0.02 * beat;
+      const glitching = s.glitch && Math.pow(Math.max(0, Math.sin(t * 3.1)), 12) > 0.45;
 
       if (s.particles) {
         for (const p of particles) {
@@ -278,8 +309,8 @@ export default function EyeLabPage() {
       }
 
       const pal = PALETTES[s.mode];
-      const pr = 0.105 * (1 + 0.13 * Math.sin(t * 0.9) + 0.55 * wide);
-      const irisR = 0.34;
+      const pr = 0.105 * (1 + 0.13 * Math.sin(t * 0.9) + 0.55 * wide) * beatScale;
+      const irisR = 0.34 * beatScale;
       const data = image.data;
       const aspect = (cols * CW) / (rows * CH);
       const eyeHalf = aspect * 0.98;
@@ -287,7 +318,11 @@ export default function EyeLabPage() {
       for (let row = 0; row < rows; row++) {
         const Y = ((row + 0.5) / rows * 2 - 1);
         for (let col = 0; col < cols; col++) {
-          const X = ((col + 0.5) / cols * 2 - 1) * aspect;
+          const baseX = ((col + 0.5) / cols * 2 - 1) * aspect;
+          const gshift = glitching && Math.sin(row * 12.9898 + Math.floor(t * 9) * 0.7) > 0.35
+            ? Math.sin(row * 78.233 + t * 13) * 0.14
+            : 0;
+          const X = baseX + gshift;
           const u = X / eyeHalf;
           const arch = Math.max(0, 1 - u * u);
           const lids = gy * 0.14 * arch;
@@ -335,7 +370,7 @@ export default function EyeLabPage() {
               r = pal.sclera[0] * shade;
               g = pal.sclera[1] * shade;
               b = pal.sclera[2] * shade;
-              const vein = Math.pow(clamp(1 - Math.abs(Math.sin(ang * 9 + 3 * Math.sin(d * 8 + t * 0.2))) * 7, 0, 1), 1.5);
+              const vein = s.veins ? Math.pow(clamp(1 - Math.abs(Math.sin(ang * 9 + 3 * Math.sin(d * 8 + t * 0.2))) * 7, 0, 1), 1.5) : 0;
               r += 150 * vein * 0.35;
               g += 35 * vein * 0.25;
               b += 30 * vein * 0.2;
@@ -359,6 +394,35 @@ export default function EyeLabPage() {
                 r += (c[0] - r) * a;
                 g += (c[1] - g) * a;
                 b += (c[2] - b) * a;
+              }
+            }
+          }
+
+          if (s.lashes && arch > 0.1) {
+            const edge = Math.min(Math.abs(Y - top), Math.abs(Y - bot));
+            if (edge < 0.035) {
+              const k = 1 - edge / 0.035;
+              r *= 1 - 0.7 * k;
+              g *= 1 - 0.7 * k;
+              b *= 1 - 0.7 * k;
+            }
+          }
+
+          if (s.tears) {
+            const tearSpots = [
+              { x: -0.34 * aspect, phase: 0 },
+              { x: 0.38 * aspect, phase: 0.45 },
+            ];
+            for (const tr of tearSpots) {
+              const prog = (t * 0.28 + tr.phase) % 1;
+              const ty = 0.2 - prog * 1.15;
+              const sway = Math.sin((ty + 1) * 9 + tr.phase * 6) * 0.02;
+              const dx = Math.abs(X - tr.x - sway);
+              if (dx < 0.04 && Math.abs(Y - ty) < 0.07) {
+                const f = (1 - prog) * (1 - dx / 0.04);
+                r += 220 * f;
+                g += 24 * f;
+                b += 30 * f;
               }
             }
           }
@@ -402,6 +466,27 @@ export default function EyeLabPage() {
         }
       }
 
+      if (s.codeRain) {
+        const hash = (n: number) => NOISE[(n * 257) & 65535];
+        for (let k = 0; k < 34; k++) {
+          const col = Math.floor(hash(k + 11) * cols);
+          const row = Math.floor(((t * 0.14 + hash(k + 41)) % 1) * rows);
+          const mask = codeMasks[k % codeMasks.length];
+          const x0 = col * cellW;
+          const y0 = row * cellH;
+          for (let y = 0; y < cellH; y++) {
+            let p = ((y0 + y) * work.width + x0) * 4;
+            for (let x = 0; x < cellW; x++, p += 4) {
+              const v = mask[y * cellW + x] / 255;
+              const bright = 140 + 115 * hash(k + 71);
+              data[p] = Math.max(data[p], 40 * v);
+              data[p + 1] = Math.max(data[p + 1], bright * v);
+              data[p + 2] = Math.max(data[p + 2], 120 * v);
+            }
+          }
+        }
+      }
+
       wctx.putImageData(image, 0, 0);
       canvas.width = work.width;
       canvas.height = work.height;
@@ -433,7 +518,7 @@ export default function EyeLabPage() {
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement("a");
     anchor.href = url;
-    anchor.download = "wicked-eye.wickedproject";
+    anchor.download = "wicked-eye-project.json";
     anchor.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 30000);
     addRecentProject({ id: "eye-project", name: "Eye Studio", href: "/eye-lab", kind: "eye-project", data });
@@ -499,12 +584,27 @@ export default function EyeLabPage() {
               <option value="pointer">Follow pointer</option>
             </select>
           </label>
+          <label className="eye-field">
+            <span>Gaze speed <b>{settings.gazeSpeed.toFixed(1)}×</b></span>
+            <input type="range" min={0.2} max={4} step={0.1} value={settings.gazeSpeed} onChange={(e) => update("gazeSpeed", Number(e.target.value))} />
+          </label>
+          <label className="eye-field">
+            <span>Blink every <b>{settings.blinkRate.toFixed(1)}s</b></span>
+            <input type="range" min={1.2} max={9} step={0.2} value={settings.blinkRate} onChange={(e) => update("blinkRate", Number(e.target.value))} />
+          </label>
           <label className="eye-check"><input type="checkbox" checked={settings.particles} onChange={(e) => update("particles", e.target.checked)} /><span>Embers &amp; flame</span></label>
           <label className="eye-check"><input type="checkbox" checked={settings.blink} onChange={(e) => update("blink", e.target.checked)} /><span>Blinking</span></label>
+          <label className="eye-check"><input type="checkbox" checked={settings.beat} onChange={(e) => update("beat", e.target.checked)} /><span>Heartbeat pulse</span></label>
+          <label className="eye-check"><input type="checkbox" checked={settings.glitch} onChange={(e) => update("glitch", e.target.checked)} /><span>Glitch bursts</span></label>
+          <label className="eye-check"><input type="checkbox" checked={settings.tears} onChange={(e) => update("tears", e.target.checked)} /><span>Falling tears</span></label>
+          <label className="eye-check"><input type="checkbox" checked={settings.veins} onChange={(e) => update("veins", e.target.checked)} /><span>Sclera veins</span></label>
+          <label className="eye-check"><input type="checkbox" checked={settings.lashes} onChange={(e) => update("lashes", e.target.checked)} /><span>Lash edges</span></label>
+          <label className="eye-check"><input type="checkbox" checked={settings.codeRain} onChange={(e) => update("codeRain", e.target.checked)} /><span>Falling code glyphs</span></label>
           <div className="eye-actions">
             <button type="button" onClick={snapshot}>Snapshot</button>
-            <button type="button" className="primary" onClick={saveProject}>Save Project</button>
+            <button type="button" className="primary" onClick={saveProject}>Save Project (.json)</button>
           </div>
+          <p className="eye-hint">Move the pointer to guide the gaze. Click the eye to blink and widen it — just like the wallpaper.</p>
         </aside>
 
         <section className="eye-stage">
@@ -512,10 +612,22 @@ export default function EyeLabPage() {
             <div><strong>{selected.label}</strong><small>{selected.note}</small></div>
             <span>{settings.cols}×{Math.max(16, Math.floor(settings.cols * 0.56))} glyphs</span>
           </div>
-          <div className="eye-canvas-wrap" onPointerMove={(e) => {
-            const rect = e.currentTarget.getBoundingClientRect();
-            pointerRef.current = { x: (e.clientX - rect.left) / rect.width, y: (e.clientY - rect.top) / rect.height };
-          }} onPointerLeave={() => { pointerRef.current = null; }}>
+          <div
+            className="eye-canvas-wrap"
+            onPointerMove={(e) => {
+              const rect = e.currentTarget.getBoundingClientRect();
+              pointerRef.current = { x: (e.clientX - rect.left) / rect.width, y: (e.clientY - rect.top) / rect.height };
+            }}
+            onPointerLeave={() => { pointerRef.current = null; }}
+            onPointerDown={() => {
+              glowBurstRef.current = true;
+              setStatus("Blink and widen triggered — the eye is reacting to your click.");
+            }}
+            role="img"
+            tabIndex={0}
+            onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") glowBurstRef.current = true; }}
+            aria-label="Interactive procedural eye"
+          >
             <canvas ref={canvasRef} aria-label={`${selected.label} procedural glyph eye`} />
           </div>
           <p className="eye-status" role="status" aria-live="polite">{status}</p>

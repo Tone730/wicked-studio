@@ -7,7 +7,7 @@ import { usePendingProject } from "../../lib/usePendingProject";
 import "./glyph-lab.css";
 
 type SourceKind = "demo" | "image" | "camera";
-type Motion = "none" | "drift" | "wave" | "ripple" | "glitch" | "pulse" | "scanline" | "swirl" | "embers";
+type Motion = "none" | "drift" | "wave" | "ripple" | "glitch" | "pulse" | "scanline" | "swirl" | "embers" | "zoom" | "shake" | "kaleido" | "flip";
 type ColorMode = "source" | "mono" | "duotone" | "palette";
 
 type Settings = {
@@ -85,6 +85,10 @@ const MOTIONS: { id: Motion; label: string }[] = [
   { id: "scanline", label: "Scanline" },
   { id: "swirl", label: "Swirl" },
   { id: "embers", label: "Embers" },
+  { id: "zoom", label: "Zoom" },
+  { id: "shake", label: "Shake" },
+  { id: "kaleido", label: "Kaleido" },
+  { id: "flip", label: "Flip" },
 ];
 
 const CW = 6;
@@ -372,6 +376,30 @@ export default function GlyphLabPage() {
               const sin = Math.sin(a);
               su = 0.5 + dx * cos - dy * sin;
               sv = 0.5 + dx * sin + dy * cos;
+              break;
+            }
+            case "zoom": {
+              const k = 1 + Math.sin(t * 1.6) * 0.22 * amp;
+              su = 0.5 + dx * k;
+              sv = 0.5 + dy * k;
+              break;
+            }
+            case "shake": {
+              su += Math.sin(t * 31 + row * 0.7) * 0.02 * amp;
+              sv += Math.cos(t * 27 + col * 0.5) * 0.02 * amp;
+              break;
+            }
+            case "kaleido": {
+              const wedge = Math.PI * 2 / 6;
+              const a = Math.atan2(dy, dx);
+              const folded = Math.abs(((a % wedge) + wedge) % wedge - wedge / 2);
+              const radius = clamp(dist * 2.4);
+              su = 0.5 + Math.cos(folded) * radius * amp;
+              sv = 0.5 + Math.sin(folded) * radius * amp;
+              break;
+            }
+            case "flip": {
+              if (Math.sin(t * 1.2) > 0) su = 1 - u;
               break;
             }
             default:
