@@ -51,6 +51,30 @@ type GlyphProject = {
   source: { kind: SourceKind; name: string; dataUrl?: string };
 };
 
+const GALLERY_KEY = "wicked-glyph-gallery";
+
+const RAMP_PRESETS: { label: string; ramp: string }[] = [
+  { label: "Classic", ramp: " .:-=+*#%@" },
+  { label: "Fine", ramp: " .,:;irsXA253hMHGS#9B&@" },
+  { label: "Dense 70", ramp: " .'`^\",:;Il!i~+_-?][}{1)(|\\/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$" },
+  { label: "Blocks", ramp: " ░▒▓█" },
+  { label: "Braille", ramp: " ⠀⠂⠆⠖⠶⠷⠿⣿" },
+  { label: "Kana", ramp: " ｦｧｨｩｪｫｬｭｮｯｰｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿ" },
+  { label: "Code", ramp: " 01{}<>/;=+*#" },
+];
+
+type GalleryItem = { id: string; name: string; dataUrl: string; ts: number };
+
+function readGallery(): GalleryItem[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const parsed = JSON.parse(window.localStorage.getItem(GALLERY_KEY) || "[]");
+    return Array.isArray(parsed) ? parsed.filter((x) => x && typeof x.dataUrl === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
 const MOTIONS: { id: Motion; label: string }[] = [
   { id: "none", label: "Still" },
   { id: "drift", label: "Drift" },
@@ -156,13 +180,18 @@ export default function GlyphLabPage() {
   const [status, setStatus] = useState("Drop an image, paste one, or switch to camera — then pick a motion effect.");
   const [recording, setRecording] = useState(false);
   const [cameraReady, setCameraReady] = useState(false);
+  const [gallery, setGallery] = useState<GalleryItem[]>([]);
+  const [galleryOpen, setGalleryOpen] = useState(false);
+  const [viewItem, setViewItem] = useState<GalleryItem | null>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const openFileRef = useRef<HTMLInputElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const recorderRef = useRef<MediaRecorder | null>(null);
   const chunksRef = useRef<Blob[]>([]);
   const settingsRef = useRef(settings);
+  const asciiRef = useRef<string>("");
   const sourceImageRef = useRef<HTMLCanvasElement | null>(null);
   const sourceKindRef = useRef<SourceKind>("demo");
   settingsRef.current = settings;
@@ -196,9 +225,28 @@ export default function GlyphLabPage() {
   }, []);
   usePendingProject("/glyph-lab", applyProject);
 
+  useEffect(() => {
+    setGallery(readGallery());
+  }, []);
+
   useEffect(() => () => {
     streamRef.current?.getTracks().forEach((t) => t.stop());
     recorderRef.current?.stop();
+  }, []);
+
+  const saveToGallery = useCallback((name: string, dataUrl: string) => {
+    const item: GalleryItem = {
+      id: `g-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      name,
+      dataUrl,
+      ts: Date.now(),
+    };
+    setGallery((prev) => {
+      const next = [item, ...prev].slice(0, 30);
+      try { window.localStorage.setItem(GALLERY_KEY, JSON.stringify(next)); } catch { /* storage full */ }
+      return next;
+    });
+    return item;
   }, []);
 
   // ---- rendering loop -------------------------------------------------------
@@ -275,9 +323,12 @@ export default function GlyphLabPage() {
       const cb = hexRgb(s.colorB);
       const data = image.data;
       const amp = s.amount;
+      const rampChars = Array.from(s.ramp || " .:-=+*#%@");
+      const lines: string[] = [];
 
       for (let row = 0; row < rows; row++) {
         const v = row / Math.max(1, rows - 1);
+        let line = "";
         for (let col = 0; col < cols; col++) {
           const u = col / Math.max(1, cols - 1);
           let su = u;
@@ -361,6 +412,8 @@ export default function GlyphLabPage() {
           }
 
           const level = lum < 0.02 ? 0 : clamp(Math.floor(Math.pow(lum, 0.62) * 17), 0, 17);
+          const charIndex = clamp(Math.round((level / 17) * (rampChars.length - 1)), 0, rampChars.length - 1);
+          line += rampChars[charIndex] || " ";
           const mask = atlas[level];
           const x0 = col * CW;
           const y0 = row * CH;
@@ -377,8 +430,10 @@ export default function GlyphLabPage() {
               data[q + 3] = 255;
             }
           }
+          lines.push(line);
         }
       }
+      asciiRef.current = lines.join("\n");
 
       if (s.motion === "embers") {
         for (const e of embers) {
@@ -544,15 +599,54 @@ export default function GlyphLabPage() {
     }
   }, [recording]);
 
-  const snapshot = useCallback(() => {
+  const downloadDataUrl = useCallback((dataUrl: string, name: string) => {
+    const anchor = document.createElement("a");
+    anchor.href = dataUrl;
+    anchor.download = name;
+    anchor.click();
+  }, []);
+
+  const exportPicture = useCallback((format: "png" | "jpeg" | "webp" | "svg" | "txt" | "html") => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const anchor = document.createElement("a");
-    anchor.href = canvas.toDataURL("image/png");
-    anchor.download = `wicked-glyph-${settings.motion}.png`;
-    anchor.click();
-    setStatus("Snapshot saved as PNG.");
-  }, [settings.motion]);
+    const stem = `wicked-glyph-${settings.motion}`;
+    if (format === "txt") {
+      const text = asciiRef.current || "No glyph output yet.";
+      const dataUrl = `data:text/plain;charset=utf-8,${encodeURIComponent(text)}`;
+      downloadDataUrl(dataUrl, `${stem}.txt`);
+      saveToGallery(`${stem}.txt`, dataUrl);
+      setStatus("ASCII text exported and saved to your gallery.");
+      return;
+    }
+    const mime = format === "jpeg" ? "image/jpeg" : format === "webp" ? "image/webp" : "image/png";
+    let dataUrl = "";
+    try {
+      dataUrl = canvas.toDataURL(mime, 0.92);
+    } catch {
+      setStatus(`${format.toUpperCase()} export is not supported in this browser. Try PNG.`);
+      return;
+    }
+    if (format === "svg") {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${canvas.width}" height="${canvas.height}" viewBox="0 0 ${canvas.width} ${canvas.height}"><image href="${canvas.toDataURL("image/png")}" width="100%" height="100%"/></svg>`;
+      dataUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+      downloadDataUrl(dataUrl, `${stem}.svg`);
+      saveToGallery(`${stem}.svg`, dataUrl);
+      setStatus("SVG exported and saved to your gallery.");
+      return;
+    }
+    if (format === "html") {
+      const html = `<!doctype html><html><head><meta charset="utf-8"><title>${stem}</title><style>body{margin:0;background:#06040a;display:grid;place-items:center;min-height:100vh}img{max-width:100%;image-rendering:pixelated}</style></head><body><img src="${canvas.toDataURL("image/png")}" alt="Animated glyph art"></body></html>`;
+      dataUrl = `data:text/html;charset=utf-8,${encodeURIComponent(html)}`;
+      downloadDataUrl(dataUrl, `${stem}.html`);
+      saveToGallery(`${stem}.html`, dataUrl);
+      setStatus("Viewable HTML exported and saved to your gallery.");
+      return;
+    }
+    const ext = format === "jpeg" ? "jpg" : format;
+    downloadDataUrl(dataUrl, `${stem}.${ext}`);
+    saveToGallery(`${stem}.${ext}`, dataUrl);
+    setStatus(`${format.toUpperCase()} picture exported and saved to your gallery.`);
+  }, [settings.motion, downloadDataUrl, saveToGallery]);
 
   const saveProject = useCallback(() => {
     let dataUrl: string | undefined;
@@ -569,12 +663,94 @@ export default function GlyphLabPage() {
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement("a");
     anchor.href = url;
-    anchor.download = "wicked-glyph.wickedproject";
+    anchor.download = "wicked-glyph-project.json";
     anchor.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 30000);
     addRecentProject({ id: "glyph-project", name: "Glyph Motion", href: "/glyph-lab", kind: "glyph-project", data });
     setStatus("Glyph project saved.");
   }, [settings, sourceKind, sourceName]);
+
+  const handleOpenFile = useCallback(async (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    const name = file.name.toLowerCase();
+    try {
+      if (name.endsWith(".json") || file.type === "application/json") {
+        const text = await file.text();
+        const parsed = JSON.parse(text) as unknown;
+        if (applyProject(parsed)) setStatus(`Opened project ${file.name}.`);
+        else setStatus("That JSON file is not a Wicked Glyph project.");
+      } else if (name.endsWith(".txt") || file.type.startsWith("text/plain")) {
+        const text = await file.text();
+        asciiRef.current = text;
+        const cv = document.createElement("canvas");
+        cv.width = 900;
+        cv.height = 600;
+        const g = cv.getContext("2d");
+        if (g) {
+          g.fillStyle = "#08060c";
+          g.fillRect(0, 0, cv.width, cv.height);
+          g.fillStyle = "#e8dcff";
+          g.font = "12px monospace";
+          text.split("\n").slice(0, 60).forEach((line, i) => g.fillText(line, 12, 20 + i * 13));
+        }
+        useCanvasSource(cv, file.name, "image");
+        setStatus(`Opened ASCII text ${file.name}.`);
+      } else if (file.type.startsWith("image/")) {
+        const dataUrl = await new Promise<string>((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result));
+          reader.onerror = () => reject(new Error("Could not read file"));
+          reader.readAsDataURL(file);
+        });
+        const img = new Image();
+        img.onload = () => {
+          const cv = document.createElement("canvas");
+          cv.width = img.naturalWidth;
+          cv.height = img.naturalHeight;
+          cv.getContext("2d")?.drawImage(img, 0, 0);
+          useCanvasSource(cv, file.name, "image");
+          saveToGallery(file.name, dataUrl);
+          setStatus(`Opened ${file.name} — choose a motion effect.`);
+        };
+        img.onerror = () => setStatus("That image could not be decoded.");
+        img.src = dataUrl;
+      } else {
+        setStatus("Use a PNG, JPEG, WebP, TXT or Wicked Glyph JSON file.");
+      }
+    } catch {
+      setStatus("That file could not be opened.");
+    }
+    event.target.value = "";
+  }, [applyProject, useCanvasSource, saveToGallery]);
+
+  const deleteGalleryItem = useCallback((id: string) => {
+    setGallery((prev) => {
+      const next = prev.filter((item) => item.id !== id);
+      try { window.localStorage.setItem(GALLERY_KEY, JSON.stringify(next)); } catch { /* ignore */ }
+      return next;
+    });
+    setViewItem(null);
+    setStatus("Creation removed from your gallery.");
+  }, []);
+
+  const openGalleryItem = useCallback((item: GalleryItem) => {
+    if (item.dataUrl.startsWith("data:image/")) {
+      const img = new Image();
+      img.onload = () => {
+        const cv = document.createElement("canvas");
+        cv.width = img.naturalWidth;
+        cv.height = img.naturalHeight;
+        cv.getContext("2d")?.drawImage(img, 0, 0);
+        useCanvasSource(cv, item.name, "image");
+        setGalleryOpen(false);
+        setStatus(`Opened ${item.name} in the studio.`);
+      };
+      img.src = item.dataUrl;
+    } else {
+      setViewItem(item);
+    }
+  }, [useCanvasSource]);
 
   const update = useCallback(<K extends keyof Settings>(key: K, value: Settings[K]) => {
     setSettings((prev) => ({ ...prev, [key]: value }));
@@ -600,6 +776,7 @@ export default function GlyphLabPage() {
             <button type="button" onClick={() => useCanvasSource(makeDemo(), "Demo study", "demo")}>Demo</button>
           </div>
           <input ref={fileRef} type="file" accept="image/*" className="glyph-hidden" onChange={handleFile} aria-label="Choose source image" />
+          <input ref={openFileRef} type="file" accept="image/*,.json,.txt,.html,.svg" className="glyph-hidden" onChange={(e) => void handleOpenFile(e)} aria-label="Open a saved creation or project" />
           <div className="glyph-source-row">
             <button type="button" onClick={() => void toggleCamera()}>{cameraReady ? "Stop camera" : "Use camera"}</button>
             <button type="button" onClick={captureCamera} disabled={!cameraReady}>Capture frame</button>
@@ -616,12 +793,17 @@ export default function GlyphLabPage() {
 
           <h2>Render</h2>
           <label className="glyph-field"><span>Columns <b>{settings.cols}</b></span><input type="range" min={40} max={180} step={2} value={settings.cols} onChange={(e) => update("cols", Number(e.target.value))} /></label>
-          <label className="glyph-field"><span>Speed <b>{settings.speed.toFixed(1)}×</b></span><input type="range" min={0.2} max={3} step={0.1} value={settings.speed} onChange={(e) => update("speed", Number(e.target.value))} /></label>
-          <label className="glyph-field"><span>Motion amount <b>{settings.amount.toFixed(2)}</b></span><input type="range" min={0} max={1.5} step={0.05} value={settings.amount} onChange={(e) => update("amount", Number(e.target.value))} /></label>
+          <label className="glyph-field"><span>Speed <b>{settings.speed.toFixed(1)}×</b></span><input type="range" min={0.1} max={8} step={0.1} value={settings.speed} onChange={(e) => update("speed", Number(e.target.value))} /></label>
+          <label className="glyph-field"><span>Motion amount <b>{settings.amount.toFixed(2)}</b></span><input type="range" min={0} max={4} step={0.05} value={settings.amount} onChange={(e) => update("amount", Number(e.target.value))} /></label>
           <label className="glyph-field"><span>Bloom <b>{settings.bloom.toFixed(2)}</b></span><input type="range" min={0} max={1} step={0.05} value={settings.bloom} onChange={(e) => update("bloom", Number(e.target.value))} /></label>
           <label className="glyph-field"><span>Contrast <b>{settings.contrast.toFixed(2)}</b></span><input type="range" min={0.5} max={2.5} step={0.05} value={settings.contrast} onChange={(e) => update("contrast", Number(e.target.value))} /></label>
           <label className="glyph-field"><span>Saturation <b>{settings.saturate.toFixed(2)}</b></span><input type="range" min={0} max={2} step={0.05} value={settings.saturate} onChange={(e) => update("saturate", Number(e.target.value))} /></label>
-          <label className="glyph-field"><span>Character ramp</span><input type="text" value={settings.ramp} maxLength={40} onChange={(e) => update("ramp", e.target.value)} /></label>
+          <div className="glyph-presets">
+            {RAMP_PRESETS.map((preset) => (
+              <button type="button" key={preset.label} className={settings.ramp === preset.ramp ? "active" : ""} onClick={() => update("ramp", preset.ramp)}>{preset.label}</button>
+            ))}
+          </div>
+          <label className="glyph-field"><span>Character ramp</span><input type="text" value={settings.ramp} maxLength={80} onChange={(e) => update("ramp", e.target.value)} /></label>
           <label className="glyph-field"><span>Colour</span><select value={settings.colorMode} onChange={(e) => update("colorMode", e.target.value as ColorMode)}><option value="source">Source colours</option><option value="mono">Foreground</option><option value="duotone">Duotone</option><option value="palette">Palette stops</option></select></label>
           <label className="glyph-field"><span>Foreground</span><input type="color" value={settings.foreground} onChange={(e) => update("foreground", e.target.value)} /></label>
           <label className="glyph-field"><span>Background</span><input type="color" value={settings.background} onChange={(e) => update("background", e.target.value)} /></label>
@@ -634,9 +816,16 @@ export default function GlyphLabPage() {
           <div className="glyph-stage-head">
             <div><strong>{sourceName}</strong><small>{settings.motion} motion · {settings.cols}×{Math.max(18, Math.floor(settings.cols * 0.56))} glyphs</small></div>
             <div className="glyph-actions">
-              <button type="button" onClick={snapshot}>Snapshot</button>
-              <button type="button" onClick={() => void toggleRecording()}>{recording ? "Stop video" : "Record WebM"}</button>
-              <button type="button" className="primary" onClick={saveProject}>Save Project</button>
+              <button type="button" onClick={() => exportPicture("png")}>Export PNG</button>
+              <button type="button" onClick={() => exportPicture("jpeg")}>JPG</button>
+              <button type="button" onClick={() => exportPicture("webp")}>WebP</button>
+              <button type="button" onClick={() => exportPicture("svg")}>SVG</button>
+              <button type="button" onClick={() => exportPicture("txt")}>TXT</button>
+              <button type="button" onClick={() => exportPicture("html")}>HTML</button>
+              <button type="button" onClick={() => void toggleRecording()}>{recording ? "Stop video" : "WebM"}</button>
+              <button type="button" onClick={() => openFileRef.current?.click()}>Open file</button>
+              <button type="button" onClick={() => { setGallery(readGallery()); setGalleryOpen(true); }}>My creations</button>
+              <button type="button" className="primary" onClick={saveProject}>Save Project (.json)</button>
             </div>
           </div>
           <div className="glyph-canvas-wrap" onPaste={(e) => {
@@ -648,6 +837,51 @@ export default function GlyphLabPage() {
           <p className="glyph-status" role="status" aria-live="polite">{status}</p>
         </section>
       </div>
+
+      {galleryOpen && (
+        <div className="glyph-modal" role="dialog" aria-modal="true" aria-label="My creations">
+          <div className="glyph-modal-card">
+            <div className="glyph-modal-head"><strong>My creations</strong><button type="button" onClick={() => setGalleryOpen(false)} aria-label="Close gallery">✕</button></div>
+            <p className="glyph-muted">Everything you export is kept here so you can open and view it again inside the app.</p>
+            {gallery.length === 0 ? (
+              <p className="glyph-muted">Nothing yet — export a PNG, TXT or HTML and it will appear here.</p>
+            ) : (
+              <div className="glyph-gallery">
+                {gallery.map((item) => (
+                  <div className="glyph-gallery-item" key={item.id}>
+                    <button type="button" className="glyph-gallery-thumb" onClick={() => openGalleryItem(item)}>
+                      {item.dataUrl.startsWith("data:image/")
+                        ? <img src={item.dataUrl} alt={item.name} />
+                        : <span>{item.name.split(".").pop()?.toUpperCase() || "FILE"}<small>{item.name}</small></span>}
+                    </button>
+                    <span className="glyph-gallery-name">{item.name}</span>
+                    <div className="glyph-gallery-actions">
+                      <button type="button" onClick={() => setViewItem(item)}>View</button>
+                      <button type="button" onClick={() => downloadDataUrl(item.dataUrl, item.name)}>Download</button>
+                      <button type="button" onClick={() => deleteGalleryItem(item.id)}>Delete</button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {viewItem && (
+        <div className="glyph-modal" role="dialog" aria-modal="true" aria-label="View creation" onClick={() => setViewItem(null)}>
+          <div className="glyph-modal-card glyph-view-card" onClick={(e) => e.stopPropagation()}>
+            <div className="glyph-modal-head"><strong>{viewItem.name}</strong><button type="button" onClick={() => setViewItem(null)} aria-label="Close viewer">✕</button></div>
+            {viewItem.dataUrl.startsWith("data:image/")
+              ? <img className="glyph-view-image" src={viewItem.dataUrl} alt={viewItem.name} />
+              : <pre className="glyph-view-text">{decodeURIComponent(viewItem.dataUrl.split(",").slice(1).join(","))}</pre>}
+            <div className="glyph-gallery-actions">
+              <button type="button" onClick={() => downloadDataUrl(viewItem.dataUrl, viewItem.name)}>Download</button>
+              <button type="button" onClick={() => openGalleryItem(viewItem)}>Open in studio</button>
+            </div>
+          </div>
+        </div>
+      )}
     </AppShell>
   );
 }

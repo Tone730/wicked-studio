@@ -63,7 +63,7 @@ All 28 routes are listed below and are reachable from the studio shell navigatio
 | `/patterns` | Pattern Lab — 16 Meshic-inspired procedural patterns: ASCII, Bayer, halftone, hex, LEGO, weave, plaid, brick, cellular, mosaic & more |
 | `/effects` | Effects Lab — 14 ReactDrops-inspired effects: liquid glass, topographic, physics, fractal shards, chromatic & depth |
 | `/eye-lab` | Eye Studio — glyph-rendered procedural eyes with iris fibres, blinking, gaze, embers and bloom |
-| `/glyph-lab` | Glyph Motion Studio — turn any image or camera frame into animated glyph art with motion effects and WebM export |
+| `/glyph-lab` | Glyph Motion Studio — any image or camera frame as animated glyph art; exports PNG/JPG/WebP/SVG/TXT/HTML/WebM with an in-app gallery |
 
 ### Studio, guides and help
 

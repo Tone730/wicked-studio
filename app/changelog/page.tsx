@@ -4,6 +4,18 @@ import "./changelog.css";
 
 const releases = [
   {
+    title: "Viewable exports, in-app gallery and wider motion",
+    tag: "USABILITY",
+    body: "Exports are now normal files you can open anywhere, plus a gallery inside the app so you can always find and view what you made.",
+    items: [
+      "Glyph Motion Studio exports PNG, JPG, WebP, SVG, TXT, HTML and WebM — no more mystery project file when you want a picture.",
+      "All exports are kept in an in-app 'My creations' gallery where you can view, reopen, download or delete them.",
+      "Added an Open File button that reads images, saved JSON projects, ASCII text and viewable HTML back into the studio.",
+      "Speed range extended to 0.1–8× and motion amount to 0–4, with seven one-click character ramp presets.",
+      "ASCII Studio project files are now plain .json and clearly labelled as re-openable in the app.",
+    ],
+  },
+  {
     title: "Glyph Motion Studio: animate any image or camera feed",
     tag: "GENERATIVE",
     body: "The glyph engine behind Eye Studio now works on any picture you load or capture, with real motion and video export.",

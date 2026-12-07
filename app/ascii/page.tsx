@@ -2343,10 +2343,10 @@ export default function AsciiStudio() {
     } catch {
       payload.sourceFrames = [];
     }
-    downloadBlob(new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }), "wicked-ascii-project.wascii", { markExport: false });
+    downloadBlob(new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }), "wicked-ascii-project.json", { markExport: false });
     addRecentProject({ id: "ascii-project", name: source?.name ? `${source.name} ASCII` : "ASCII project", href: "/ascii", kind: "ascii-project", data: payload });
     markOnboarding("save");
-    notify("Project saved — .wascii");
+    notify("Project saved as JSON — opens in this app");
   }, [notify, source?.name]);
 
   const applyProjectData = useCallback((data: unknown) => {
@@ -3370,9 +3370,9 @@ export default function AsciiStudio() {
               {modal === "project" && (
                 <>
                   <h2>Project & sharing</h2>
-                  <p className="sub">Save every setting as a small .wascii file, or copy a link that restores this exact look.</p>
+                  <p className="sub">Save every setting as a small JSON file that reopens in this app, or copy a link that restores this exact look.</p>
                   <div className="actions">
-                    <button className="btn primary" type="button" onClick={saveProject}>Save project (.wascii)</button>
+                    <button className="btn primary" type="button" onClick={saveProject}>Save project (.json)</button>
                     <button className="btn" type="button" onClick={() => projectInputRef.current?.click()}>Load project…</button>
                     <button className="btn" type="button" onClick={() => void copyShareLink()}>Copy share link</button>
                   </div>
@@ -3380,7 +3380,7 @@ export default function AsciiStudio() {
                     ref={projectInputRef}
                     type="file"
                     hidden
-                    accept=".wascii,.json,application/json"
+                    accept=".json,application/json"
                     onChange={(event) => {
                       void loadProjectFile(event.target.files?.[0]);
                       event.target.value = "";

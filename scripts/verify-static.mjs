@@ -383,6 +383,9 @@ check(glyphLab.includes("usePendingProject(\"/glyph-lab\""), "Glyph studio must 
 check(/wicked-glyph-project/.test(glyphLab), "Glyph studio must save its own portable project format");
 check(glyphLab.includes("getUserMedia(") && glyphLab.includes("captureStream("), "Glyph studio must support camera capture and WebM recording");
 check(glyphLab.includes("buildAtlas(") && glyphLab.includes("putImageData("), "Glyph studio must render any source locally on canvas");
+check(glyphLab.includes('exportPicture("png")') && glyphLab.includes('exportPicture("txt")') && glyphLab.includes('exportPicture("html")'), "Glyph studio must export viewable image, text and HTML files");
+check(glyphLab.includes("My creations") && glyphLab.includes("wicked-glyph-gallery"), "Glyph studio must keep an in-app gallery of creations");
+check(/max=\{8\}/.test(glyphLab) && /max=\{4\}/.test(glyphLab), "Glyph studio must offer extended speed and motion amounts");
 check(!/\bwindow\.(prompt|confirm|alert)\(/.test(glyphLab), "Glyph studio must not use blocking browser dialogs");
 check(effectsPage.includes('id: "shape"') && effectsPage.includes('id: "terrain"') && effectsPage.includes('id: "fractal"') && effectsPage.includes('id: "fluid"') && effectsPage.includes('id: "fan"'), "Effects lab must include the expanded ReactDrops-inspired effects");
 const patternsPageCount = (patternsPage.match(/id: "[a-z]+", label:/g) || []).length;
