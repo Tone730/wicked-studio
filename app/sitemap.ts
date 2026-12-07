@@ -31,6 +31,7 @@ const paths = [
   "/patterns",
   "/effects",
   "/eye-lab",
+  "/glyph-lab",
   "/templates",
   "/help",
   "/changelog",

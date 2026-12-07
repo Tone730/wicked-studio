@@ -69,6 +69,7 @@ const WORKSPACE_ROUTES = [
   "patterns",
   "effects",
   "eye-lab",
+  "glyph-lab",
 ];
 
 const DOC_ROUTES = ["help", "changelog", "templates", "convert", "projects", "offline"];
@@ -377,6 +378,12 @@ check(eyeLab.includes("usePendingProject(\"/eye-lab\""), "Eye studio must restor
 check(/wicked-eye-project/.test(eyeLab), "Eye studio must save its own portable project format");
 check(eyeLab.includes("putImageData(") && eyeLab.includes("buildAtlas("), "Eye studio must render glyphs locally on canvas");
 check(!/\bwindow\.(prompt|confirm|alert)\(/.test(eyeLab), "Eye studio must not use blocking browser dialogs");
+const glyphLab = text(path("app/glyph-lab/page.tsx"));
+check(glyphLab.includes("usePendingProject(\"/glyph-lab\""), "Glyph studio must restore queued projects");
+check(/wicked-glyph-project/.test(glyphLab), "Glyph studio must save its own portable project format");
+check(glyphLab.includes("getUserMedia(") && glyphLab.includes("captureStream("), "Glyph studio must support camera capture and WebM recording");
+check(glyphLab.includes("buildAtlas(") && glyphLab.includes("putImageData("), "Glyph studio must render any source locally on canvas");
+check(!/\bwindow\.(prompt|confirm|alert)\(/.test(glyphLab), "Glyph studio must not use blocking browser dialogs");
 check(effectsPage.includes('id: "shape"') && effectsPage.includes('id: "terrain"') && effectsPage.includes('id: "fractal"') && effectsPage.includes('id: "fluid"') && effectsPage.includes('id: "fan"'), "Effects lab must include the expanded ReactDrops-inspired effects");
 const patternsPageCount = (patternsPage.match(/id: "[a-z]+", label:/g) || []).length;
 check(patternsPageCount >= 16, "Pattern lab must include at least 16 procedural pattern types");

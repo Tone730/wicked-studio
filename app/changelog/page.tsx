@@ -4,6 +4,17 @@ import "./changelog.css";
 
 const releases = [
   {
+    title: "Glyph Motion Studio: animate any image or camera feed",
+    tag: "GENERATIVE",
+    body: "The glyph engine behind Eye Studio now works on any picture you load or capture, with real motion and video export.",
+    items: [
+      "Upload an image, paste one from the clipboard, use a demo study, or switch to a live camera and freeze a frame.",
+      "Nine motion effects: still, drift, wave, ripple, glitch, pulse, scanline, swirl and rising embers.",
+      "Full render controls: columns, speed, motion amount, contrast, saturation, bloom, character ramp, colour mode and palette colours.",
+      "Snapshot PNG, WebM recording via MediaRecorder, and portable project save/restore via Recent Projects.",
+    ],
+  },
+  {
     title: "Eye Studio: glyph-rendered generative eyes",
     tag: "GENERATIVE",
     body: "A new workspace that renders an animated eye entirely from characters on Canvas, inspired by the fire-eye and code-eye wallpapers.",
