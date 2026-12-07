@@ -38,6 +38,7 @@ const workspaces = [
   { href: "/ocr", label: "OCR" },
   { href: "/patterns", label: "Patterns" },
   { href: "/effects", label: "Effects" },
+  { href: "/eye-lab", label: "Eye Studio" },
   { href: "/templates", label: "Templates" },
   { href: "/help", label: "Help" },
   { href: "/changelog", label: "Changelog" },

@@ -26,6 +26,7 @@ This project is being expanded as a local-first creative editor. Prefer browser-
 - `/ocr` extracts text from images/PDFs with Tesseract.js (100+ languages) using CDN-loaded WASM with graceful fallback.
 - `/patterns` is inspired by Meshic (meshic.app) — 16 procedural patterns (ASCII, Bayer dither, halftone, hex, LEGO, weave, plaid, checker, brick, triangle, cross, wave, cellular, mosaic, stripes, dots) rendered with Canvas.
 - `/effects` is inspired by ReactDrops (reactdrops.dev) — 14 effects (liquid glass orb, topographic flow, refracted text, chromatic button, bubbles, depth field, fluid typing, shape physics, terrain, fan gallery, glass slab, liquid logo, showcase pointer, fractal glass) implemented with plain CSS/Canvas (no copied source).
+- `/eye-lab` is inspired by procedural glyph-eye wallpapers (fire_eye.html / eye.html) — an original Canvas implementation with a glyph atlas, procedural iris fibres, lids/blinking, gaze tracking, embers and bloom, written locally with no external assets.
 - `/ascii` converts video to live ASCII art with seek-based frame capture and WebM recording; the Video → ASCII starter template queues the right settings.
 - Production routes include an error boundary, loading skeleton, sitemap and robots file; failed offline navigations fall back to `/offline`, which remembers the attempted destination for retry.
 

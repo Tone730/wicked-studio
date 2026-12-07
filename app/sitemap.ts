@@ -30,6 +30,7 @@ const paths = [
   "/ocr",
   "/patterns",
   "/effects",
+  "/eye-lab",
   "/templates",
   "/help",
   "/changelog",

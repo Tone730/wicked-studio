@@ -31,6 +31,7 @@ const WORKSPACES: Action[] = [
   { id: "ocr", label: "OCR Workspace", href: "/ocr", kind: "workspace" },
   { id: "patterns", label: "Pattern Lab", href: "/patterns", kind: "workspace" },
   { id: "effects", label: "Effects Lab", href: "/effects", kind: "workspace" },
+  { id: "eye-lab", label: "Eye Studio", href: "/eye-lab", kind: "workspace" },
   { id: "templates", label: "Templates", href: "/templates", kind: "workspace" },
   { id: "help", label: "Help", href: "/help", kind: "workspace" },
   { id: "changelog", label: "Changelog", href: "/changelog", kind: "workspace" },

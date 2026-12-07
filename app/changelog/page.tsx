@@ -4,6 +4,17 @@ import "./changelog.css";
 
 const releases = [
   {
+    title: "Eye Studio: glyph-rendered generative eyes",
+    tag: "GENERATIVE",
+    body: "A new workspace that renders an animated eye entirely from characters on Canvas, inspired by the fire-eye and code-eye wallpapers.",
+    items: [
+      "Procedural iris fibres, pupil, eyelids, blinking and a gaze that follows an auto script or your pointer.",
+      "Four palettes: fire, code, neon and ice, with rising embers/flame and adjustable bloom.",
+      "Glyph atlas built locally from your own character ramp; every cell is a character, not an image.",
+      "Snapshot PNG export and portable project save/restore via Recent Projects.",
+    ],
+  },
+  {
     title: "ASCII quality & first-load fix",
     tag: "QUALITY",
     body: "Measured the real render path (11ms compute, 24ms full update), removed a hydration failure that forced a full client re-render, and raised the default tonal quality.",

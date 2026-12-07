@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     default: "Wicked Studio Creator Edition",
     template: "%s | Wicked Studio",
   },
-  description: "A private, browser-based creative workspace for GIFs, ASCII art, timelines, compositing, pixel art, typography, textures, sound design, sprite sheets, color tools, batch processing, fonts, asset browser, AI playground, image optimization, OCR, procedural patterns, visual effects and local project management.",
+  description: "A private, browser-based creative workspace for GIFs, ASCII art, timelines, compositing, pixel art, typography, textures, sound design, sprite sheets, color tools, batch processing, fonts, asset browser, AI playground, image optimization, OCR, procedural patterns, visual effects, glyph eyes and local project management.",
   applicationName: "Wicked Studio Creator Edition",
   keywords: ["GIF creator", "ASCII art", "image to ASCII", "video to ASCII", "video to GIF", "video timeline editor", "design studio", "pixel art", "sprite sheets", "motion graphics", "texture generator", "sound design", "sprite sheet studio", "color tools", "batch processor", "font viewer", "asset browser", "AI playground", "image optimizer", "OCR", "pattern generator", "visual effects", "image converter", "project library", "local creative studio"],
   icons: { icon: "/icon.svg" },

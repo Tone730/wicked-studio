@@ -68,6 +68,7 @@ const WORKSPACE_ROUTES = [
   "ocr",
   "patterns",
   "effects",
+  "eye-lab",
 ];
 
 const DOC_ROUTES = ["help", "changelog", "templates", "convert", "projects", "offline"];
@@ -371,6 +372,11 @@ check(patternsPage.includes("usePendingProject(\"/patterns\""), "Pattern lab mus
 check(/wicked-patterns-project/.test(patternsPage), "Pattern lab must save its own portable project format");
 const effectsPage = text(path("app/effects/page.tsx"));
 check(/wicked-effects-project/.test(effectsPage), "Effects lab must save its own portable project format");
+const eyeLab = text(path("app/eye-lab/page.tsx"));
+check(eyeLab.includes("usePendingProject(\"/eye-lab\""), "Eye studio must restore queued projects");
+check(/wicked-eye-project/.test(eyeLab), "Eye studio must save its own portable project format");
+check(eyeLab.includes("putImageData(") && eyeLab.includes("buildAtlas("), "Eye studio must render glyphs locally on canvas");
+check(!/\bwindow\.(prompt|confirm|alert)\(/.test(eyeLab), "Eye studio must not use blocking browser dialogs");
 check(effectsPage.includes('id: "shape"') && effectsPage.includes('id: "terrain"') && effectsPage.includes('id: "fractal"') && effectsPage.includes('id: "fluid"') && effectsPage.includes('id: "fan"'), "Effects lab must include the expanded ReactDrops-inspired effects");
 const patternsPageCount = (patternsPage.match(/id: "[a-z]+", label:/g) || []).length;
 check(patternsPageCount >= 16, "Pattern lab must include at least 16 procedural pattern types");

@@ -62,6 +62,7 @@ All 28 routes are listed below and are reachable from the studio shell navigatio
 | `/ocr` | OCR Workspace — Tesseract.js text extraction, 100+ languages, PDF, confidence overlay |
 | `/patterns` | Pattern Lab — 16 Meshic-inspired procedural patterns: ASCII, Bayer, halftone, hex, LEGO, weave, plaid, brick, cellular, mosaic & more |
 | `/effects` | Effects Lab — 14 ReactDrops-inspired effects: liquid glass, topographic, physics, fractal shards, chromatic & depth |
+| `/eye-lab` | Eye Studio — glyph-rendered procedural eyes with iris fibres, blinking, gaze, embers and bloom |
 
 ### Studio, guides and help
 

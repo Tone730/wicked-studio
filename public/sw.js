@@ -36,6 +36,7 @@ const SHELL_ROUTES = [
   "/ocr",
   "/patterns",
   "/effects",
+  "/eye-lab",
 ];
 
 const STATIC_ASSETS = [

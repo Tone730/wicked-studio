@@ -29,6 +29,7 @@ const tools=[
   {name:"OCR Workspace",tag:"Utility",desc:"Extract text from images and PDFs with Tesseract.js — 100+ languages, preprocessing, confidence overlay and batch OCR.",href:"/ocr",status:"OCR ready"},
   {name:"Pattern Lab",tag:"Design",desc:"Meshic-inspired procedural patterns: ASCII, Bayer dithering, halftone, hex matrix, LEGO mosaic, weave and stripes.",href:"/patterns",status:"Pattern lab ready"},
   {name:"Effects Lab",tag:"Design",desc:"ReactDrops-inspired interactive effects: liquid glass orb, topographic flow, refracted text, chromatic button and depth field.",href:"/effects",status:"Effects lab ready"},
+  {name:"Eye Studio",tag:"Generative",desc:"Glyph-rendered procedural eyes with iris fibres, blinking, gaze tracking, embers and bloom — drawn entirely on Canvas.",href:"/eye-lab",status:"Eye studio ready"},
   {name:"Templates",tag:"Library",desc:"Start from reusable templates and presets across Wicked Studio workspaces.",href:"/templates",status:"Browse templates"},
   {name:"Help & Docs",tag:"Support",desc:"Learn shortcuts, workflows, and troubleshooting for every studio tool.",href:"/help",status:"Open help"},
   {name:"Changelog",tag:"Updates",desc:"See what's new, fixed, and improved in Wicked Studio.",href:"/changelog",status:"View updates"},

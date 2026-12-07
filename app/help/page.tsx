@@ -60,6 +60,7 @@ const guides = [
       { href: "/ocr", label: "OCR Workspace" },
       { href: "/patterns", label: "Pattern Lab" },
       { href: "/effects", label: "Effects Lab" },
+      { href: "/eye-lab", label: "Eye Studio" },
       { href: "/convert", label: "Image Converter" },
       { href: "/offline", label: "Offline Status" },
     ],
