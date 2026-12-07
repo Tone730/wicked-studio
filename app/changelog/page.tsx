@@ -13,6 +13,7 @@ const releases = [
       "Batch glob conversion and folder watching for hands-free processing.",
       "Project JSON is compatible with ASCII Studio in the browser app.",
       "Windows launcher wicked.cmd and an in-app /cli guide with copyable recipes.",
+      "Single-file wicked-ascii.exe (~30 MB) bundles Python and Pillow so the CLI runs with no install; build_exe.cmd rebuilds it.",
     ],
   },
   {

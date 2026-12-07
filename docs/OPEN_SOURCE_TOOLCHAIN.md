@@ -51,7 +51,7 @@ Reviewed, permissively licensed code may be vendored when it keeps a feature loc
 
 ## Local CLI companion
 
-`tools/wicked-cli/wicked_ascii.py` is a Python 3.10+ / Pillow companion that renders any image as glyph art, batches folders, watches a directory, animates still images with 12 motion types, and exports TXT/HTML/PNG/JPG/WebP/SVG/animated GIF/animated WebP. `wicked.cmd` is a double-clickable Windows launcher. It writes `wicked-ascii-project` JSON that the browser app can reopen. No account, key or cloud service is involved.
+`tools/wicked-cli/wicked_ascii.py` is a Python 3.10+ / Pillow companion that renders any image as glyph art, batches folders, watches a directory, animates still images with 12 motion types, and exports TXT/HTML/PNG/JPG/WebP/SVG/animated GIF/animated WebP. `dist/wicked-ascii.exe` is a single-file PyInstaller build (~30 MB) that bundles Python and Pillow, so Windows users need no Python install. `wicked.cmd` prefers the EXE and falls back to the script; `build_exe.cmd` rebuilds it. It writes `wicked-ascii-project` JSON that the browser app can reopen. No account, key or cloud service is involved.
 
 ## Keyless sources already integrated
 

@@ -387,6 +387,7 @@ check(cliSource.includes("animated") || cliSource.includes("--animate"), "CLI mu
 check(cliSource.includes('"gif"') && cliSource.includes('"webp"') && cliSource.includes('"svg"'), "CLI must export GIF, WebP and SVG formats");
 check(cliSource.includes("watch") && cliSource.includes("floyd"), "CLI must support folder watching and dithering");
 check(existsSync(path("tools/wicked-cli/wicked.cmd")) && existsSync(path("tools/wicked-cli/README.md")), "CLI must ship a launcher and documentation");
+check(existsSync(path("tools/wicked-cli/dist/wicked-ascii.exe")) && existsSync(path("tools/wicked-cli/build_exe.cmd")), "CLI must ship a Windows EXE and build script");
 check(glyphLab.includes("usePendingProject(\"/glyph-lab\""), "Glyph studio must restore queued projects");
 check(/wicked-glyph-project/.test(glyphLab), "Glyph studio must save its own portable project format");
 check(glyphLab.includes("getUserMedia(") && glyphLab.includes("captureStream("), "Glyph studio must support camera capture and WebM recording");

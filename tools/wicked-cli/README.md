@@ -7,7 +7,20 @@ A local, keyless companion to the browser studio. It turns images into ASCII/gly
 - Python 3.10+
 - Pillow (`python -m pip install Pillow`) — already installed on this machine
 
-## Easiest use (Windows)
+## Windows EXE (no Python needed)
+
+A ready-to-run single-file EXE is included at `dist/wicked-ascii.exe` (~30 MB). It bundles Python and Pillow — just double-click it or run it from a terminal:
+
+```cmd
+dist\wicked-ascii.exe --help
+dist\wicked-ascii.exe convert art.png -o out --cols 120 --format png,txt,gif
+```
+
+`wicked.cmd` automatically uses the EXE when present, and falls back to `python wicked_ascii.py` otherwise.
+
+To rebuild the EXE after editing the script, run `build_exe.cmd` (it installs PyInstaller if needed).
+
+## Easiest use (Windows, with Python installed)
 
 Double-click `wicked.cmd` to see help, or from a terminal:
 

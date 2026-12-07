@@ -57,7 +57,10 @@ export default function CliPage() {
             <li>No cloud service, no API key, no dependencies beyond Pillow.</li>
           </ul>
           <h2>Launcher</h2>
-          <p>On Windows, double-click <code>tools\wicked-cli\wicked.cmd</code> or run it from a terminal:</p>
+          <p><strong>Windows EXE:</strong> <code>tools/wicked-cli/dist/wicked-ascii.exe</code> is a single file with Python and Pillow bundled — no install needed. Double-click it or run:</p>
+          <pre className="cli-code">tools\wicked-cli\dist\wicked-ascii.exe --help
+tools\wicked-cli\dist\wicked-ascii.exe convert art.png -o out --animate --motion wave --format gif</pre>
+          <p>With Python installed, <code>wicked.cmd</code> uses the EXE when present and falls back to the script:</p>
           <pre className="cli-code">tools\wicked-cli\wicked.cmd --help</pre>
         </section>
 
