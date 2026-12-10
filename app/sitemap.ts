@@ -36,6 +36,7 @@ const paths = [
   "/open-data",
   "/ascii-3d",
   "/mermaid-ascii",
+  "/video-ascii",
   "/templates",
   "/help",
   "/changelog",

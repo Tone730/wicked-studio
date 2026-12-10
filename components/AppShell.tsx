@@ -43,6 +43,7 @@ const workspaces = [
   { href: "/open-data", label: "Open Data" },
   { href: "/ascii-3d", label: "ASCII 3D" },
   { href: "/mermaid-ascii", label: "Mermaid ASCII" },
+  { href: "/video-ascii", label: "Video ASCII" },
   { href: "/cli", label: "CLI" },
   { href: "/templates", label: "Templates" },
   { href: "/help", label: "Help" },

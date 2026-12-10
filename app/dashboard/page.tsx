@@ -35,6 +35,7 @@ const tools=[
   {name:"Open Data Studio",tag:"Open sources",desc:"Search keyless public APIs — Wikimedia, NASA, Open Library, Hugging Face, GitHub, Wikipedia and Open-Meteo — and send results into your projects.",href:"/open-data",status:"Open data ready"},
   {name:"ASCII 3D Renderer",tag:"Generative",desc:"Rotating 3D shapes drawn entirely as characters with depth buffering, lighting and animated exports.",href:"/ascii-3d",status:"3D ASCII ready"},
   {name:"Mermaid → ASCII",tag:"Diagrams",desc:"Turn Mermaid flowchart and sequence diagram source into portable box-drawing ASCII art in your browser.",href:"/mermaid-ascii",status:"Diagram ready"},
+  {name:"Video → ASCII",tag:"Animation",desc:"A focused video-to-ASCII converter with live playback, loop points, colour modes, frame capture and WebM export.",href:"/video-ascii",status:"Video converter ready"},
   {name:"Templates",tag:"Library",desc:"Start from reusable templates and presets across Wicked Studio workspaces.",href:"/templates",status:"Browse templates"},
   {name:"Help & Docs",tag:"Support",desc:"Learn shortcuts, workflows, and troubleshooting for every studio tool.",href:"/help",status:"Open help"},
   {name:"Changelog",tag:"Updates",desc:"See what's new, fixed, and improved in Wicked Studio.",href:"/changelog",status:"View updates"},

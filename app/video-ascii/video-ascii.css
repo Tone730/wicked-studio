@@ -1,0 +1,36 @@
+.va-intro{padding:8px 0 20px;max-width:1100px}
+.va-intro h1{font-size:clamp(26px,5vw,44px);margin:8px 0;letter-spacing:-1.5px}
+.va-intro h1 em{color:var(--violet-light);font-style:normal}
+.va-intro p:not(.eyebrow){color:var(--label);line-height:1.6;max-width:760px}
+.va-layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:start}
+.va-panel,.va-stage{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px;min-width:0}
+.va-panel h2{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent-text);margin:18px 0 10px}
+.va-panel h2:first-child{margin-top:0}
+.va-drop{border:1px dashed var(--border-dashed);border-radius:var(--radius);padding:14px;text-align:center;cursor:pointer;background:var(--surface-card)}
+.va-drop strong{display:block;font-size:11px;color:var(--text-soft);word-break:break-all}
+.va-drop small{display:block;font-size:10px;color:var(--muted);margin-top:4px}
+.va-drop.over{border-color:var(--violet);background:var(--surface-selected)}
+.va-hidden{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.va-video{display:none}
+.va-field{display:grid;gap:5px;margin:10px 0;color:var(--label);font-size:11px}
+.va-field span{display:flex;justify-content:space-between}
+.va-field b{color:var(--text-soft)}
+.va-field input[type=range]{width:100%;accent-color:var(--violet)}
+.va-field input[type=text],.va-field select{width:100%;background:var(--surface-raised);color:var(--input-text);border:1px solid var(--border-strong);border-radius:var(--radius-sm);padding:6px}
+.va-field input[type=color]{width:100%;height:30px;padding:2px;background:var(--surface-raised);border:1px solid var(--border-strong);border-radius:var(--radius-sm)}
+.va-check{display:flex;gap:8px;align-items:center;font-size:11px;color:var(--label)}
+.va-check input{accent-color:var(--violet)}
+.va-ramps{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
+.va-ramps button{font-size:10px;padding:5px 7px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface-card);color:var(--text-soft);cursor:pointer}
+.va-ramps button.active{border-color:var(--violet);background:var(--surface-selected)}
+.va-stage-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.va-stage-head>div:first-child{display:grid;gap:2px}
+.va-stage-head strong{font-size:13px;word-break:break-all}
+.va-stage-head small{font-size:10px;color:var(--muted)}
+.va-actions{display:flex;gap:6px;flex-wrap:wrap}
+.va-actions button{font-size:10px;padding:6px 8px}
+.va-canvas-wrap{min-height:420px;display:grid;place-items:center;overflow:auto;background:#050408;border:1px solid var(--border);border-radius:var(--radius);padding:10px}
+.va-canvas-wrap canvas{max-width:100%;height:auto}
+.va-status{font-size:11px;color:var(--muted);margin:12px 0 0;min-height:16px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+@media(max-width:900px){.va-layout{grid-template-columns:1fr}.va-panel{order:2}.va-stage{order:1}}

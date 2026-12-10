@@ -4,6 +4,17 @@ import "./changelog.css";
 
 const releases = [
   {
+    title: "Focused Video → ASCII studio",
+    tag: "VIDEO",
+    body: "A dedicated workspace for converting video to ASCII, informed by several open-source video-to-ASCII projects.",
+    items: [
+      "Drop any video and watch it render as live ASCII art with configurable columns, ramp, contrast, brightness and colour modes.",
+      "Set loop in/out points, frame rate and playback speed; play and pause locally.",
+      "Export a single frame as PNG or TXT, or record the ASCII result as WebM.",
+      "Save settings as a portable project, or send the look directly into ASCII Studio.",
+    ],
+  },
+  {
     title: "ASCII 3D and Mermaid diagrams",
     tag: "CREATIVE TOOLS",
     body: "Two open-source-inspired renderers join the studio: animated 3D shapes made of characters, and Mermaid diagrams as portable ASCII art.",

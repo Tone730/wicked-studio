@@ -73,6 +73,7 @@ const WORKSPACE_ROUTES = [
   "open-data",
   "ascii-3d",
   "mermaid-ascii",
+  "video-ascii",
 ];
 
 const DOC_ROUTES = ["help", "changelog", "templates", "convert", "projects", "offline", "cli"];
@@ -398,6 +399,11 @@ const mermaidAscii = text(path("app/mermaid-ascii/page.tsx"));
 check(mermaidAscii.includes("usePendingProject(\"/mermaid-ascii\""), "Mermaid ASCII must restore queued projects");
 check(/wicked-mermaid-ascii-project/.test(mermaidAscii) && mermaidAscii.includes("renderSequence"), "Mermaid ASCII must save projects and render diagrams");
 check(!/\bwindow\.(prompt|confirm|alert)\(/.test(mermaidAscii), "Mermaid ASCII must not use blocking browser dialogs");
+const videoAscii = text(path("app/video-ascii/page.tsx"));
+check(videoAscii.includes("usePendingProject(\"/video-ascii\""), "Video ASCII must restore queued projects");
+check(/wicked-video-ascii-project/.test(videoAscii) && videoAscii.includes("captureStream("), "Video ASCII must save projects and record video");
+check(videoAscii.includes("loopStart") && videoAscii.includes("loopEnd"), "Video ASCII must support loop points");
+check(!/\bwindow\.(prompt|confirm|alert)\(/.test(videoAscii), "Video ASCII must not use blocking browser dialogs");
 const cliSource = text(path("tools/wicked-cli/wicked_ascii.py"));
 check(cliSource.includes("animated") || cliSource.includes("--animate"), "CLI must support animation");
 check(cliSource.includes('"gif"') && cliSource.includes('"webp"') && cliSource.includes('"svg"'), "CLI must export GIF, WebP and SVG formats");

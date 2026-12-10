@@ -66,6 +66,7 @@ const guides = [
       { href: "/open-data", label: "Open Data Studio" },
       { href: "/ascii-3d", label: "ASCII 3D Renderer" },
       { href: "/mermaid-ascii", label: "Mermaid to ASCII" },
+      { href: "/video-ascii", label: "Video to ASCII" },
       { href: "/convert", label: "Image Converter" },
       { href: "/offline", label: "Offline Status" },
     ],

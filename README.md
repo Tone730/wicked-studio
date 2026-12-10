@@ -68,6 +68,7 @@ All 28 routes are listed below and are reachable from the studio shell navigatio
 | `/open-data` | Open Data Studio — keyless public APIs (Wikimedia, NASA, Open Library, Hugging Face, GitHub, Wikipedia, Open-Meteo) |
 | `/ascii-3d` | ASCII 3D Renderer — rotating torus, sphere, cube and helix drawn as characters with depth and lighting |
 | `/mermaid-ascii` | Mermaid to ASCII — flowchart and sequence diagrams as portable box-drawing art |
+| `/video-ascii` | Video to ASCII — live playback, loop points, colour modes, frame capture and WebM export |
 
 ### Studio, guides and help
 

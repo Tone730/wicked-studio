@@ -42,6 +42,7 @@ const SHELL_ROUTES = [
   "/open-data",
   "/ascii-3d",
   "/mermaid-ascii",
+  "/video-ascii",
 ];
 
 const STATIC_ASSETS = [
