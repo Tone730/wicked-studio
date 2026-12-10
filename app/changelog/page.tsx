@@ -4,6 +4,17 @@ import "./changelog.css";
 
 const releases = [
   {
+    title: "Open Data Studio: keyless public sources",
+    tag: "OPEN SOURCES",
+    body: "Bring real-world data into the studio from public APIs that need no key or account.",
+    items: [
+      "Search Wikimedia Commons, NASA Images, Open Library, Hugging Face models, GitHub repositories, Wikipedia and Open-Meteo weather.",
+      "Preview image results, open the original source, export JSON, or save the whole search as a portable project.",
+      "Send image results directly into Glyph Motion Studio to animate them as glyph art.",
+      "Honest status when a public source is offline or blocks browser requests.",
+    ],
+  },
+  {
     title: "Wicked CLI: batch ASCII, animation and every export format",
     tag: "COMMAND LINE",
     body: "A local Python companion brings the glyph engine to your terminal with folder automation and all the file formats you asked for.",

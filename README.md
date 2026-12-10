@@ -65,6 +65,7 @@ All 28 routes are listed below and are reachable from the studio shell navigatio
 | `/eye-lab` | Eye Studio — glyph-rendered procedural eyes with iris fibres, blinking, gaze, embers and bloom |
 | `/glyph-lab` | Glyph Motion Studio — any image or camera frame as animated glyph art; exports PNG/JPG/WebP/SVG/TXT/HTML/WebM with an in-app gallery |
 | `/cli` | Wicked CLI — Python companion for batch ASCII, folder watching and animated GIF/WebP export |
+| `/open-data` | Open Data Studio — keyless public APIs (Wikimedia, NASA, Open Library, Hugging Face, GitHub, Wikipedia, Open-Meteo) |
 
 ### Studio, guides and help
 

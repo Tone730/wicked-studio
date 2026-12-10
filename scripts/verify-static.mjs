@@ -70,6 +70,7 @@ const WORKSPACE_ROUTES = [
   "effects",
   "eye-lab",
   "glyph-lab",
+  "open-data",
 ];
 
 const DOC_ROUTES = ["help", "changelog", "templates", "convert", "projects", "offline", "cli"];
@@ -382,6 +383,11 @@ check(eyeLab.includes("gazeSpeed") && eyeLab.includes("blinkRate") && eyeLab.inc
 check(eyeLab.includes("onPointerMove") && eyeLab.includes("onPointerDown"), "Eye studio must support mouse tracking and click reactions");
 const glyphLab = text(path("app/glyph-lab/page.tsx"));
 check(glyphLab.includes('id: "zoom"') && glyphLab.includes('id: "shake"') && glyphLab.includes('id: "kaleido"') && glyphLab.includes('id: "flip"'), "Glyph studio must include the expanded motion set");
+const openData = text(path("app/open-data/page.tsx"));
+check(openData.includes("usePendingProject(\"/open-data\""), "Open Data must restore queued projects");
+check(/wicked-open-data-project/.test(openData), "Open Data must save its own portable project format");
+check(openData.includes("commons.wikimedia.org") && openData.includes("images-api.nasa.gov") && openData.includes("api.github.com") && openData.includes("api.open-meteo.com"), "Open Data must use keyless public APIs");
+check(!/\bwindow\.(prompt|confirm|alert)\(/.test(openData), "Open Data must not use blocking browser dialogs");
 const cliSource = text(path("tools/wicked-cli/wicked_ascii.py"));
 check(cliSource.includes("animated") || cliSource.includes("--animate"), "CLI must support animation");
 check(cliSource.includes('"gif"') && cliSource.includes('"webp"') && cliSource.includes('"svg"'), "CLI must export GIF, WebP and SVG formats");
