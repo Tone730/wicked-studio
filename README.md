@@ -69,6 +69,7 @@ All 28 routes are listed below and are reachable from the studio shell navigatio
 | `/ascii-3d` | ASCII 3D Renderer — rotating torus, sphere, cube and helix drawn as characters with depth and lighting |
 | `/mermaid-ascii` | Mermaid to ASCII — flowchart and sequence diagrams as portable box-drawing art |
 | `/video-ascii` | Video to ASCII — live playback, loop points, colour modes, frame capture and WebM export |
+| `/creature-lab` | Creature Lab — procedural 3D ASCII spider with animated legs, spin, swing and pointer tracking |
 
 ### Studio, guides and help
 

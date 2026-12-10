@@ -43,6 +43,7 @@ const SHELL_ROUTES = [
   "/ascii-3d",
   "/mermaid-ascii",
   "/video-ascii",
+  "/creature-lab",
 ];
 
 const STATIC_ASSETS = [

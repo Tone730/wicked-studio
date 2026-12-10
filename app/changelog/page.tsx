@@ -4,6 +4,27 @@ import "./changelog.css";
 
 const releases = [
   {
+    title: "Effects Lab fully wired + global file bridge",
+    tag: "USABILITY",
+    body: "The effects gallery became a working studio, and every tab gained a common import/export path.",
+    items: [
+      "Effects Lab now has 18 effects, search, favourites, presets, randomize, a clickable chromatic button, selectable fan cards and four new effects: Particle Wave, Starfield, Liquid Fill and Kinesis Tilt.",
+      "Export an effect frame as PNG, export CSS variables as a .css file, copy CSS, open saved effect projects and save projects as plain JSON.",
+      "Added a global ⇄ Files button in the shell: import JSON projects, images or videos into the right workspace, and export the saved project for the current tab.",
+      "Video to ASCII projects can now embed a video up to 20 MB, so imported clips restore with their settings.",
+    ],
+  },
+  {
+    title: "More eye styles and a procedural creature",
+    tag: "GENERATIVE",
+    body: "Eye Studio gains four new palettes and anatomy controls, and a new Creature Lab renders an animated 3D ASCII spider.",
+    items: [
+      "Eye Studio: Gold, Void, Toxic and Blood palettes, plus pupil shape (round/slit/star), lid style, iris pattern, glow, gaze smoothing and particle density.",
+      "Creature Lab: a 3D ASCII spider with animated legs, swing, spin, pointer tracking, body/eye colours, TXT/PNG export and portable projects.",
+      "Inspired by open-source hanging-spider and animated ASCII creature projects, implemented locally with no model download or native build.",
+    ],
+  },
+  {
     title: "Focused Video → ASCII studio",
     tag: "VIDEO",
     body: "A dedicated workspace for converting video to ASCII, informed by several open-source video-to-ASCII projects.",

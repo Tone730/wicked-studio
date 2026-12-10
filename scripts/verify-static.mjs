@@ -74,6 +74,7 @@ const WORKSPACE_ROUTES = [
   "ascii-3d",
   "mermaid-ascii",
   "video-ascii",
+  "creature-lab",
 ];
 
 const DOC_ROUTES = ["help", "changelog", "templates", "convert", "projects", "offline", "cli"];
@@ -384,6 +385,8 @@ check(eyeLab.includes("putImageData(") && eyeLab.includes("buildAtlas("), "Eye s
 check(!/\bwindow\.(prompt|confirm|alert)\(/.test(eyeLab), "Eye studio must not use blocking browser dialogs");
 check(eyeLab.includes("gazeSpeed") && eyeLab.includes("blinkRate") && eyeLab.includes("codeRain") && eyeLab.includes("tears") && eyeLab.includes("glitch") && eyeLab.includes("beat"), "Eye studio must include the full wallpaper effect set");
 check(eyeLab.includes("onPointerMove") && eyeLab.includes("onPointerDown"), "Eye studio must support mouse tracking and click reactions");
+check(eyeLab.includes('"gold"') && eyeLab.includes('"void"') && eyeLab.includes('"toxic"') && eyeLab.includes('"blood"'), "Eye studio must include the expanded colour palettes");
+check(eyeLab.includes("pupilShape") && eyeLab.includes("lidStyle") && eyeLab.includes("irisPattern") && eyeLab.includes("gazeSmooth"), "Eye studio must include the expanded anatomy controls");
 const glyphLab = text(path("app/glyph-lab/page.tsx"));
 check(glyphLab.includes('id: "zoom"') && glyphLab.includes('id: "shake"') && glyphLab.includes('id: "kaleido"') && glyphLab.includes('id: "flip"'), "Glyph studio must include the expanded motion set");
 const openData = text(path("app/open-data/page.tsx"));
@@ -404,6 +407,11 @@ check(videoAscii.includes("usePendingProject(\"/video-ascii\""), "Video ASCII mu
 check(/wicked-video-ascii-project/.test(videoAscii) && videoAscii.includes("captureStream("), "Video ASCII must save projects and record video");
 check(videoAscii.includes("loopStart") && videoAscii.includes("loopEnd"), "Video ASCII must support loop points");
 check(!/\bwindow\.(prompt|confirm|alert)\(/.test(videoAscii), "Video ASCII must not use blocking browser dialogs");
+const creatureLab = text(path("app/creature-lab/page.tsx"));
+check(creatureLab.includes("usePendingProject(\"/creature-lab\""), "Creature Lab must restore queued projects");
+check(/wicked-creature-project/.test(creatureLab) && creatureLab.includes("buildCreature"), "Creature Lab must save projects and render procedural creatures");
+check(creatureLab.includes("trackPointer") && creatureLab.includes("depth"), "Creature Lab must support pointer tracking and depth buffering");
+check(!/\bwindow\.(prompt|confirm|alert)\(/.test(creatureLab), "Creature Lab must not use blocking browser dialogs");
 const cliSource = text(path("tools/wicked-cli/wicked_ascii.py"));
 check(cliSource.includes("animated") || cliSource.includes("--animate"), "CLI must support animation");
 check(cliSource.includes('"gif"') && cliSource.includes('"webp"') && cliSource.includes('"svg"'), "CLI must export GIF, WebP and SVG formats");
@@ -419,6 +427,8 @@ check(glyphLab.includes("My creations") && glyphLab.includes("wicked-glyph-galle
 check(/max=\{8\}/.test(glyphLab) && /max=\{4\}/.test(glyphLab), "Glyph studio must offer extended speed and motion amounts");
 check(!/\bwindow\.(prompt|confirm|alert)\(/.test(glyphLab), "Glyph studio must not use blocking browser dialogs");
 check(effectsPage.includes('id: "shape"') && effectsPage.includes('id: "terrain"') && effectsPage.includes('id: "fractal"') && effectsPage.includes('id: "fluid"') && effectsPage.includes('id: "fan"'), "Effects lab must include the expanded ReactDrops-inspired effects");
+check(effectsPage.includes('id: "particles"') && effectsPage.includes('id: "starfield"') && effectsPage.includes('id: "liquidfill"') && effectsPage.includes('id: "tilt"'), "Effects lab must include the open-source-inspired new effects");
+check(effectsPage.includes("exportFrame") && effectsPage.includes("exportCss") && effectsPage.includes("openProjectFile") && effectsPage.includes("savePreset"), "Effects lab must support export, import and presets");
 const patternsPageCount = (patternsPage.match(/id: "[a-z]+", label:/g) || []).length;
 check(patternsPageCount >= 16, "Pattern lab must include at least 16 procedural pattern types");
 check(asciiPage.includes("Video → ASCII") && asciiPage.includes("exportWebm"), "ASCII studio must support video-to-ASCII capture and WebM export");
@@ -435,6 +445,7 @@ check(!/\bwindow\.(prompt|confirm|alert)\(/.test(assets), "Asset browser must no
 check(!/\bwindow\.(prompt|confirm|alert)\(/.test(aiPlayground), "AI playground must not use blocking browser dialogs");
 check(!/\bwindow\.(prompt|confirm|alert)\(/.test(patternsPage), "Pattern lab must not use blocking browser dialogs");
 check(!/\bwindow\.(prompt|confirm|alert)\(/.test(effectsPage), "Effects lab must not use blocking browser dialogs");
+check(text(path("components/AppShell.tsx")).includes("Open / export files"), "Shell must provide a global file bridge");
 const sitemap = text(path("app/sitemap.ts"));
 check(sitemap.includes('"/projects"') && sitemap.includes('"/convert"') && sitemap.includes('"/offline"'), "Sitemap must include the new routes");
 check(sitemap.includes('"/image-optimizer"') && sitemap.includes('"/ocr"') && sitemap.includes('"/patterns"') && sitemap.includes('"/effects"'), "Sitemap must include the latest workspaces");

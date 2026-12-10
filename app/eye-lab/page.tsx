@@ -6,7 +6,7 @@ import { addRecentProject } from "../../lib/studioStorage";
 import { usePendingProject } from "../../lib/usePendingProject";
 import "./eye-lab.css";
 
-type Mode = "fire" | "code" | "neon" | "ice";
+type Mode = "fire" | "code" | "neon" | "ice" | "gold" | "void" | "toxic" | "blood";
 type Gaze = "auto" | "pointer";
 
 type Settings = {
@@ -26,6 +26,12 @@ type Settings = {
   veins: boolean;
   lashes: boolean;
   codeRain: boolean;
+  pupilShape: "round" | "slit" | "star";
+  lidStyle: "almond" | "round" | "slit";
+  irisPattern: "fibers" | "rings" | "sectors";
+  glow: number;
+  gazeSmooth: number;
+  particleDensity: number;
 };
 
 const DEFAULT_SETTINGS: Settings = {
@@ -45,6 +51,12 @@ const DEFAULT_SETTINGS: Settings = {
   veins: true,
   lashes: true,
   codeRain: false,
+  pupilShape: "round",
+  lidStyle: "almond",
+  irisPattern: "fibers",
+  glow: 0.5,
+  gazeSmooth: 1,
+  particleDensity: 1,
 };
 
 type EyeProject = { format: "wicked-eye-project"; version: 1; settings: Settings };
@@ -54,6 +66,10 @@ const MODES: { id: Mode; label: string; note: string }[] = [
   { id: "code", label: "Code Eye", note: "Red glitch eye with streaming glyphs" },
   { id: "neon", label: "Neon Eye", note: "Electric cyan/magenta iris" },
   { id: "ice", label: "Ice Eye", note: "Cold blue crystalline iris" },
+  { id: "gold", label: "Gold Eye", note: "Warm amber and honey iris" },
+  { id: "void", label: "Void Eye", note: "Dark violet abyssal iris" },
+  { id: "toxic", label: "Toxic Eye", note: "Acid green radioactive iris" },
+  { id: "blood", label: "Blood Eye", note: "Crimson demonic iris" },
 ];
 
 const CW = 6;
@@ -153,6 +169,30 @@ const PALETTES: Record<Mode, { iris: number[][]; sclera: number[]; ember: number
     sclera: [225, 240, 245],
     ember: [[180, 230, 255], [220, 245, 255], [255, 255, 255]],
     bg: [3, 10, 20],
+  },
+  gold: {
+    iris: [[255, 250, 210], [255, 220, 90], [230, 165, 20], [185, 105, 5], [110, 55, 0], [35, 16, 0]],
+    sclera: [245, 230, 190],
+    ember: [[255, 210, 60], [255, 245, 160], [255, 255, 230]],
+    bg: [18, 10, 2],
+  },
+  void: {
+    iris: [[235, 220, 255], [165, 120, 255], [95, 55, 190], [55, 20, 120], [25, 8, 60], [6, 2, 18]],
+    sclera: [205, 195, 225],
+    ember: [[120, 60, 255], [180, 120, 255], [230, 210, 255]],
+    bg: [5, 2, 14],
+  },
+  toxic: {
+    iris: [[240, 255, 190], [175, 255, 60], [105, 210, 20], [55, 140, 10], [20, 70, 5], [5, 24, 2]],
+    sclera: [220, 245, 195],
+    ember: [[150, 255, 40], [220, 255, 120], [255, 255, 200]],
+    bg: [4, 14, 3],
+  },
+  blood: {
+    iris: [[255, 220, 210], [255, 90, 70], [210, 25, 20], [150, 5, 10], [80, 0, 10], [22, 0, 5]],
+    sclera: [245, 205, 195],
+    ember: [[255, 40, 30], [255, 110, 70], [255, 210, 160]],
+    bg: [18, 2, 4],
   },
 };
 
@@ -271,7 +311,7 @@ export default function EyeLabPage() {
         pointerY = clamp((pointer.y - 0.5) * 2, -1, 1) * 0.12;
       } else if (s.gaze === "auto") {
         const target = gazePoints[gazeStep % gazePoints.length];
-        const k = Math.min(1, dt * 2.2 * s.gazeSpeed);
+        const k = Math.min(1, dt * 2.2 * s.gazeSpeed * s.gazeSmooth);
         pointerX += (target[0] - pointerX) * k;
         pointerY += (target[1] - pointerY) * k;
         if (Math.abs(pointerX - target[0]) < 0.01 && Math.abs(pointerY - target[1]) < 0.01) gazeStep++;
@@ -326,8 +366,9 @@ export default function EyeLabPage() {
           const u = X / eyeHalf;
           const arch = Math.max(0, 1 - u * u);
           const lids = gy * 0.14 * arch;
-          const top = (-0.36 * Math.pow(arch, 0.8) + lids) * openness;
-          const bot = (0.30 * Math.pow(arch, 0.95) + lids) * openness;
+          const lidPow = s.lidStyle === "round" ? 0.45 : s.lidStyle === "slit" ? 1.4 : 0.8;
+          const top = (-0.36 * Math.pow(arch, lidPow) + lids) * openness;
+          const bot = (0.30 * Math.pow(arch, lidPow * 1.2) + lids) * openness;
           const i = row * cols + col;
           let r = pal.bg[0] * (0.4 + 0.6 * grain[i]);
           let g = pal.bg[1] * (0.4 + 0.6 * grain[i]);
@@ -338,12 +379,21 @@ export default function EyeLabPage() {
             const shade = 0.35 + 0.65 * Math.sqrt(clamp(Math.min(Y - top, bot - Y) / 0.24));
             const dx = X - gx * 0.34 * aspect;
             const dy = Y - gy * 0.2;
-            const d = Math.hypot(dx, dy);
             const ang = Math.atan2(dy, dx);
+            const shapeD = s.pupilShape === "slit"
+              ? Math.hypot(dx * 1.7, dy * 0.5)
+              : s.pupilShape === "star"
+                ? Math.hypot(dx, dy) * (1 + 0.14 * Math.cos(ang * 5))
+                : Math.hypot(dx, dy);
+            const d = shapeD;
             const pupil = pr * (1 + 0.022 * Math.sin(ang * 5 + 1) + 0.012 * Math.sin(ang * 11 + t));
             if (d < irisR) {
               const q = clamp((d - pupil) / Math.max(irisR - pupil, 0.01));
-              const fib = clamp(noise(ang * 22 + 8, q * 6 - t * 0.25) * 0.65 + noise(ang * 44, q * 11 + 9) * 0.35);
+              const fib = s.irisPattern === "rings"
+                ? 0.5 + 0.5 * Math.sin(q * 26 - t * 2 + Math.sin(ang * 3) * 0.6)
+                : s.irisPattern === "sectors"
+                  ? 0.5 + 0.5 * Math.sin(ang * 14 + Math.sin(q * 9 - t) * 0.8)
+                  : clamp(noise(ang * 22 + 8, q * 6 - t * 0.25) * 0.65 + noise(ang * 44, q * 11 + 9) * 0.35);
               const stops = [0, 0.16, 0.36, 0.62, 0.84, 1];
               let stop = 1;
               while (stop < 5 && q > stops[stop]) stop++;
@@ -434,9 +484,10 @@ export default function EyeLabPage() {
           const baseR = r * (0.5 + 0.36 * lum * lum);
           const baseG = g * (0.5 + 0.36 * lum * lum);
           const baseB = b * (0.5 + 0.36 * lum * lum);
-          const inkR = Math.min(255, r * 1.35);
-          const inkG = Math.min(255, g * 1.35);
-          const inkB = Math.min(255, b * 1.35);
+          const inkBoost = 1.35 + s.glow;
+          const inkR = Math.min(255, r * inkBoost);
+          const inkG = Math.min(255, g * inkBoost);
+          const inkB = Math.min(255, b * inkBoost);
           const x0 = col * cellW;
           const y0 = row * cellH;
           for (let y = 0; y < cellH; y++) {
@@ -453,7 +504,8 @@ export default function EyeLabPage() {
       }
 
       if (s.particles) {
-        for (const p of particles) {
+        const activeParticles = particles.slice(0, Math.max(1, Math.floor(particles.length * s.particleDensity)));
+        for (const p of activeParticles) {
           const col = Math.floor((p.x * 0.5 + 0.5) * cols);
           const row = Math.floor((p.y * 0.5 + 0.5) * rows);
           if (col < 0 || col >= cols || row < 0 || row >= rows) continue;
@@ -600,6 +652,14 @@ export default function EyeLabPage() {
           <label className="eye-check"><input type="checkbox" checked={settings.veins} onChange={(e) => update("veins", e.target.checked)} /><span>Sclera veins</span></label>
           <label className="eye-check"><input type="checkbox" checked={settings.lashes} onChange={(e) => update("lashes", e.target.checked)} /><span>Lash edges</span></label>
           <label className="eye-check"><input type="checkbox" checked={settings.codeRain} onChange={(e) => update("codeRain", e.target.checked)} /><span>Falling code glyphs</span></label>
+
+          <div className="group-label" style={{ marginTop: 14 }}>Anatomy &amp; motion</div>
+          <label className="eye-field"><span>Pupil shape</span><select value={settings.pupilShape} onChange={(e) => update("pupilShape", e.target.value as Settings["pupilShape"])}><option value="round">Round</option><option value="slit">Slit</option><option value="star">Star</option></select></label>
+          <label className="eye-field"><span>Lid style</span><select value={settings.lidStyle} onChange={(e) => update("lidStyle", e.target.value as Settings["lidStyle"])}><option value="almond">Almond</option><option value="round">Round</option><option value="slit">Slit</option></select></label>
+          <label className="eye-field"><span>Iris pattern</span><select value={settings.irisPattern} onChange={(e) => update("irisPattern", e.target.value as Settings["irisPattern"])}><option value="fibers">Fibres</option><option value="rings">Rings</option><option value="sectors">Sectors</option></select></label>
+          <label className="eye-field"><span>Glow <b>{settings.glow.toFixed(2)}</b></span><input type="range" min={0} max={1.2} step={0.05} value={settings.glow} onChange={(e) => update("glow", Number(e.target.value))} /></label>
+          <label className="eye-field"><span>Gaze smoothing <b>{settings.gazeSmooth.toFixed(2)}</b></span><input type="range" min={0.2} max={3} step={0.1} value={settings.gazeSmooth} onChange={(e) => update("gazeSmooth", Number(e.target.value))} /></label>
+          <label className="eye-field"><span>Particle density <b>{settings.particleDensity.toFixed(2)}</b></span><input type="range" min={0.1} max={1} step={0.05} value={settings.particleDensity} onChange={(e) => update("particleDensity", Number(e.target.value))} /></label>
           <div className="eye-actions">
             <button type="button" onClick={snapshot}>Snapshot</button>
             <button type="button" className="primary" onClick={saveProject}>Save Project (.json)</button>

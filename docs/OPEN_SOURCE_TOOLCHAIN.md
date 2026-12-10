@@ -53,6 +53,12 @@ Reviewed, permissively licensed code may be vendored when it keeps a feature loc
 
 `tools/wicked-cli/wicked_ascii.py` is a Python 3.10+ / Pillow companion that renders any image as glyph art, batches folders, watches a directory, animates still images with 12 motion types, and exports TXT/HTML/PNG/JPG/WebP/SVG/animated GIF/animated WebP. `dist/wicked-ascii.exe` is a single-file PyInstaller build (~30 MB) that bundles Python and Pillow, so Windows users need no Python install. `wicked.cmd` prefers the EXE and falls back to the script; `build_exe.cmd` rebuilds it. It writes `wicked-ascii-project` JSON that the browser app can reopen. No account, key or cloud service is involved.
 
+The Effects Lab now adds four more effects inspired by open-source finds: particle waves (simeydotme/sparticles, Barrior/JParticles), a starfield (randomized-starfield-banner), liquid fill (filling-liquid-animation) and pointer tilt (Kinesis.js). It also ships presets, favourites, search, project import/export, CSS export and PNG frame export.
+
+A global "⇄ Files" bridge in the shared shell accepts JSON projects, images and videos and queues them into the correct workspace; it also exports the saved project for the current tab. This gives every screen a common import/export path without duplicating file handling.
+
+`/creature-lab` is an original browser implementation of the 3D ASCII creature idea (inspired by poornastechtalk/Hanging-spider-animation and GordenSun/asciivideo): sampled ellipsoids, animated leg segments, a software depth buffer, directional shading and pointer tracking, all in JavaScript.
+
 `/video-ascii` is a focused browser implementation of the same idea explored by vietnh1009/ASCII-generator, joelibaceta/video-to-ascii, ryan4yin/video2chars and elijah0528/video2ascii: local video sampling, live glyph rendering, in/out loop points, colour modes and WebM export, with no OpenCV, ffmpeg or install required.
 
 `/ascii-3d` is an original browser implementation of the terminal-donut idea (inspired by asherhe/ascii-render): a software depth buffer, per-character lighting and animated rotation with no WebGL. `/mermaid-ascii` is an original lightweight Mermaid-subset renderer for flowcharts and sequence diagrams, inspired by simonw/tools and AlexanderGrooff/mermaid-ascii; it avoids the 3.7 MB Go WASM dependency and runs entirely in JavaScript.

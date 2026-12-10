@@ -89,4 +89,27 @@
 
 @media(prefers-reduced-motion:reduce){.fx-orb,.fx-orb-ring,.fx-refract span,.fx-chromatic,.fx-bubbles span,.fx-fluid::before,.fx-fluid::after,.fx-glass,.fx-liquid span,.fx-liquid i{animation:none!important}.effects-preview{background:var(--bg-deep)}}
 @media(max-width:900px){.effects-layout{grid-template-columns:1fr}.effects-panel{order:2}.effects-stage{order:1}}
-button:focus-visible,input:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+.effect-search{width:100%;background:var(--surface-raised);color:var(--input-text);border:1px solid var(--border-strong);border-radius:var(--radius-sm);padding:8px;font-size:11px;margin-bottom:8px}
+.effect-row{display:flex;align-items:stretch;gap:4px}
+.effect-row .effect-choice{flex:1;min-width:0}
+.effect-star{font-size:14px;padding:4px 7px;color:var(--muted-dim);background:var(--surface-card);border:1px solid var(--border);border-radius:var(--radius-sm);cursor:pointer}
+.effect-star.on{color:#fbbf24;border-color:#fbbf24}
+.effect-empty{font-size:10px;color:var(--muted-dim);margin:6px 0}
+.effect-preset-row{display:flex;gap:5px;margin-bottom:8px}
+.effect-preset-row input{flex:1;min-width:0;background:var(--surface-raised);color:var(--input-text);border:1px solid var(--border-strong);border-radius:var(--radius-sm);padding:7px;font-size:11px}
+.effect-preset-row button{font-size:10px;padding:6px 8px}
+.effect-presets{display:grid;gap:5px;max-height:150px;overflow:auto}
+.effect-preset{display:flex;gap:5px}
+.effect-preset button:first-child{flex:1;text-align:left;font-size:10px;padding:6px 8px;background:var(--surface-card);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text-soft);cursor:pointer}
+.effect-preset small{display:block;color:var(--muted-dim);font-size:9px}
+.effect-preset button:last-child{font-size:10px;padding:6px}
+.effect-file-actions{display:flex;gap:6px;margin-top:12px}
+.effect-file-actions button{flex:1;font-size:10px}
+.effect-hidden-input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.effect-stage-actions{display:flex;gap:6px;flex-wrap:wrap}
+.effect-stage-actions button{font-size:10px;padding:6px 8px}
+.fx-tilt-card{width:min(440px,80%);min-height:220px;border-radius:20px;display:grid;place-content:center;gap:8px;text-align:center;background:linear-gradient(135deg,var(--effect-a),var(--effect-b));color:#fff;box-shadow:0 25px 60px rgba(0,0,0,.5);transition:transform .25s ease;transform-style:preserve-3d;cursor:crosshair}
+.fx-tilt-card strong{font-size:32px;letter-spacing:-1px}
+.fx-tilt-card small{font-size:11px;opacity:.85}
+.fx-fan-card.selected{outline:2px solid #fff;outline-offset:2px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--violet);outline-offset:2px}

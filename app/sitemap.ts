@@ -37,6 +37,7 @@ const paths = [
   "/ascii-3d",
   "/mermaid-ascii",
   "/video-ascii",
+  "/creature-lab",
   "/templates",
   "/help",
   "/changelog",

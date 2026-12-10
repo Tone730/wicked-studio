@@ -12,6 +12,7 @@ const shortcuts = [
   { keys: ["?"], action: "Open the keyboard shortcuts panel when no dialog is open" },
   { keys: ["Tab", "Shift + Tab"], action: "Move focus forward or backward through controls" },
   { keys: ["Enter", "Space"], action: "Activate the focused control" },
+  { keys: ["⇄ Files"], action: "Open the global file bridge to import projects, images or videos" },
 ];
 
 const guides = [
@@ -67,6 +68,7 @@ const guides = [
       { href: "/ascii-3d", label: "ASCII 3D Renderer" },
       { href: "/mermaid-ascii", label: "Mermaid to ASCII" },
       { href: "/video-ascii", label: "Video to ASCII" },
+      { href: "/creature-lab", label: "Creature Lab" },
       { href: "/convert", label: "Image Converter" },
       { href: "/offline", label: "Offline Status" },
     ],

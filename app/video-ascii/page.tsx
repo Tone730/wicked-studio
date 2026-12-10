@@ -47,6 +47,7 @@ type Project = {
   version: 1;
   settings: Settings;
   videoName?: string;
+  videoDataUrl?: string;
 };
 
 const clamp = (v: number, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
@@ -73,6 +74,7 @@ export default function VideoAsciiPage() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const urlRef = useRef<string | null>(null);
+  const dataUrlRef = useRef<string | undefined>(undefined);
   const recorderRef = useRef<MediaRecorder | null>(null);
   const chunksRef = useRef<Blob[]>([]);
   const settingsRef = useRef(settings);
@@ -85,7 +87,15 @@ export default function VideoAsciiPage() {
     if (data.format !== "wicked-video-ascii-project") return false;
     if (data.settings && typeof data.settings === "object") setSettings({ ...DEFAULT_SETTINGS, ...data.settings });
     if (typeof data.videoName === "string") setVideoName(data.videoName);
-    setStatus("Video ASCII project restored. Load the video file again to play it.");
+    if (typeof data.videoDataUrl === "string" && data.videoDataUrl.startsWith("data:video/")) {
+      const video = videoRef.current;
+      if (video) {
+        if (urlRef.current) URL.revokeObjectURL(urlRef.current);
+        video.src = data.videoDataUrl;
+        video.load();
+        setStatus("Video ASCII project restored with embedded video.");
+      }
+    } else setStatus("Video ASCII project restored. Load the video file again to play it.");
     return true;
   }, []);
   usePendingProject("/video-ascii", applyProject);
@@ -100,6 +110,12 @@ export default function VideoAsciiPage() {
     if (urlRef.current) URL.revokeObjectURL(urlRef.current);
     const url = URL.createObjectURL(file);
     urlRef.current = url;
+    dataUrlRef.current = undefined;
+    if (file.size <= 20 * 1024 * 1024) {
+      const reader = new FileReader();
+      reader.onload = () => { dataUrlRef.current = String(reader.result); };
+      reader.readAsDataURL(file);
+    }
     const video = videoRef.current;
     if (!video) return;
     video.src = url;
@@ -282,7 +298,7 @@ export default function VideoAsciiPage() {
   }, [recording, settings.fps, togglePlay]);
 
   const saveProject = useCallback(() => {
-    const data: Project = { format: "wicked-video-ascii-project", version: 1, settings, videoName };
+    const data: Project = { format: "wicked-video-ascii-project", version: 1, settings, videoName, videoDataUrl: dataUrlRef.current };
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement("a");
