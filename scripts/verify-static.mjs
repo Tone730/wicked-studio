@@ -408,6 +408,8 @@ check(patternsPageCount >= 16, "Pattern lab must include at least 16 procedural 
 check(asciiPage.includes("Video → ASCII") && asciiPage.includes("exportWebm"), "ASCII studio must support video-to-ASCII capture and WebM export");
 check(asciiPage.includes('dither: "floyd"') && asciiPage.includes('enabled: ["fine"]'), "ASCII defaults must use smooth dithering and a fine tonal ramp");
 check(asciiPage.includes('densityMode: "manual"') && asciiPage.includes('typeof document === "undefined"'), "ASCII ramp must be hydration-safe on first load");
+check(asciiPage.includes("posterize") && asciiPage.includes('value="sierra"') && asciiPage.includes('value="burkes"') && asciiPage.includes('value="stucki"'), "ASCII must include posterize and advanced dithering");
+check(asciiPage.includes("exportSvg") && asciiPage.includes("Quick styles"), "ASCII must include SVG export and quick styles");
 check(text(path("app/templates/page.tsx")).includes("Video → ASCII"), "Templates must include a video-to-ASCII starter");
 check(!/\bwindow\.(prompt|confirm|alert)\(/.test(sprites), "Sprite sheet studio must not use blocking browser dialogs");
 check(!/\bwindow\.(prompt|confirm|alert)\(/.test(colors), "Color tools must not use blocking browser dialogs");

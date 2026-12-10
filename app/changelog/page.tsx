@@ -4,6 +4,17 @@ import "./changelog.css";
 
 const releases = [
   {
+    title: "ASCII Studio: finer control and better output",
+    tag: "QUALITY",
+    body: "More dithering algorithms, posterization, vector export and one-click looks for higher-quality ASCII art.",
+    items: [
+      "Added Sierra, Burkes and Stucki error-diffusion dithering alongside Floyd–Steinberg and Atkinson.",
+      "Added a posterize control (2–16 levels) for cleaner, graphic output, saved in portable projects.",
+      "New Quick styles row: Newsprint, Terminal, Photo, Neon poster, Blueprint and Minimal.",
+      "New SVG export produces scalable vector text with per-colour runs, so art stays sharp at any size.",
+    ],
+  },
+  {
     title: "Open Data Studio: keyless public sources",
     tag: "OPEN SOURCES",
     body: "Bring real-world data into the studio from public APIs that need no key or account.",

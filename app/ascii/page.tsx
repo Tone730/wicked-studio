@@ -65,6 +65,7 @@ interface StudioState {
   sharpness: number;
   supersample: number;
   autoLevels: boolean;
+  posterize: number;
   densityMode: string;
   saturate: boolean;
   format: string;
@@ -120,6 +121,7 @@ const DEFAULT_STATE: StudioState = {
   sharpness: 25,
   supersample: 2,
   autoLevels: true,
+  posterize: 0,
   // "measured" uses canvas glyph ink, unavailable during SSR, which caused a
   // hydration mismatch in the ramp chips. Stable "manual" order is the default.
   densityMode: "manual",
@@ -447,10 +449,17 @@ function unsharp(buf: Float32Array, w: number, h: number, amount: number) {
 function applyDither(lum: Float32Array, w: number, h: number, levels: number, mode: string) {
   const maxIdx = Math.max(1, levels - 1);
   if (mode === "none" || levels < 2) return lum;
-  if (mode === "floyd" || mode === "atkinson") {
+  const KERNELS: Record<string, { k: [number, number, number][]; div: number }> = {
+    floyd: { k: [[1, 0, 7], [-1, 1, 3], [0, 1, 5], [1, 1, 1]], div: 16 },
+    atkinson: { k: [[1, 0, 2], [2, 0, 1], [-1, 1, 1], [0, 1, 2], [1, 1, 1], [0, 2, 1]], div: 8 },
+    sierra: { k: [[1, 0, 5], [2, 0, 3], [-2, 1, 2], [-1, 1, 4], [0, 1, 5], [1, 1, 4], [2, 1, 2], [-1, 2, 1], [0, 2, 2], [1, 2, 1]], div: 32 },
+    burkes: { k: [[1, 0, 8], [2, 0, 4], [-2, 1, 2], [-1, 1, 4], [0, 1, 8], [1, 1, 4], [2, 1, 2]], div: 32 },
+    stucki: { k: [[1, 0, 8], [2, 0, 4], [-2, 1, 2], [-1, 1, 4], [0, 1, 8], [1, 1, 4], [2, 1, 2], [-2, 2, 1], [-1, 2, 2], [0, 2, 4], [1, 2, 2], [2, 2, 1]], div: 42 },
+  };
+  const kernel = KERNELS[mode];
+  if (kernel) {
     const buf = Float32Array.from(lum);
     const out = new Float32Array(lum.length);
-    const atkinson = mode === "atkinson";
     const snap = (v: number) => Math.round(clamp(v, 0, 1) * maxIdx) / maxIdx;
     for (let y = 0; y < h; y++) {
       for (let x = 0; x < w; x++) {
@@ -459,23 +468,10 @@ function applyDither(lum: Float32Array, w: number, h: number, levels: number, mo
         const next = snap(old);
         out[i] = next;
         const err = old - next;
-        if (atkinson) {
-          const e = err / 8;
-          if (x + 1 < w) buf[i + 1] += e;
-          if (x + 2 < w) buf[i + 2] += e;
-          if (y + 1 < h) {
-            if (x > 0) buf[i + w - 1] += e;
-            buf[i + w] += e;
-            if (x + 1 < w) buf[i + w + 1] += e;
-          }
-          if (y + 2 < h) buf[i + 2 * w] += e;
-        } else {
-          if (x + 1 < w) buf[i + 1] += (err * 7) / 16;
-          if (y + 1 < h) {
-            if (x > 0) buf[i + w - 1] += (err * 3) / 16;
-            buf[i + w] += (err * 5) / 16;
-            if (x + 1 < w) buf[i + w + 1] += err / 16;
-          }
+        for (const [dx, dy, weight] of kernel.k) {
+          const nx = x + dx;
+          const ny = y + dy;
+          if (nx >= 0 && nx < w && ny >= 0 && ny < h) buf[ny * w + nx] += (err * weight) / kernel.div;
         }
       }
     }
@@ -659,6 +655,7 @@ function compute(cfg: StudioState, src: HTMLCanvasElement | HTMLImageElement | H
     v = clamp(v, 0, 1);
     if (cfg.gamma !== 1) v = Math.pow(v, cfg.gamma);
     if (cfg.invert) v = 1 - v;
+    if (cfg.posterize >= 2) v = Math.round(v * (cfg.posterize - 1)) / (cfg.posterize - 1);
     lum[i] = baseLum[i] = v;
   }
   if (cfg.edgeMode) {
@@ -852,6 +849,7 @@ function jsonSrc(cells: Cell[][], cfg: StudioState) {
     sharpness: cfg.sharpness,
     supersample: cfg.supersample,
     autoLevels: cfg.autoLevels,
+    posterize: cfg.posterize,
     densityMode: cfg.densityMode,
     text: lines.join("\n"),
     rows: lines,
@@ -931,6 +929,7 @@ function stateData(cfg: StudioState): Record<string, unknown> {
     sharpness: cfg.sharpness,
     supersample: cfg.supersample,
     autoLevels: cfg.autoLevels,
+    posterize: cfg.posterize,
     densityMode: cfg.densityMode,
     saturate: cfg.saturate,
     format: cfg.format,
@@ -1049,6 +1048,7 @@ function normalizeSettings(input: unknown): Partial<StudioState> & { gifWidth?: 
     sharpness: clamp(Number(take("sharpness", DEFAULT_STATE.sharpness)) || 0, 0, 100),
     supersample: clamp(Math.round(Number(take("supersample", 2)) || 2), 1, 3),
     autoLevels: take<boolean>("autoLevels", true) !== false,
+    posterize: clamp(Math.round(Number(take("posterize", 0)) || 0), 0, 16),
     densityMode: String(take("densityMode", DEFAULT_STATE.densityMode)),
     saturate: !!take("saturate", false),
     format: String(take("format", DEFAULT_STATE.format)),
@@ -2083,6 +2083,47 @@ export default function AsciiStudio() {
     }, "image/png");
   }, [notify]);
 
+  const exportSvg = useCallback(() => {
+    const cells = liveCellsRef.current;
+    const config = cfgRef.current;
+    if (!cells?.length) { notify("Nothing to export yet"); return; }
+    const escapeXml = (value: string) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const rows = cells.length;
+    const cols = cells[0]?.length || 1;
+    const fontPx = Math.max(4, config.fontSize);
+    const charW = fontPx * 0.6;
+    const lineH = fontPx * 1.15;
+    const width = Math.round(cols * charW);
+    const height = Math.round(rows * lineH);
+    const colored = config.colorMode !== "off";
+    let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="ASCII art">`;
+    svg += `<rect width="100%" height="100%" fill="${escapeXml(config.bg)}"/>`;
+    svg += `<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="${fontPx}" xml:space="preserve">`;
+    for (let y = 0; y < rows; y += 1) {
+      const row = cells[y];
+      let x = 0;
+      while (x < row.length) {
+        const first = row[x];
+        const key = colored ? `rgb(${first.col[0]},${first.col[1]},${first.col[2]})` : "-";
+        let text = first.ch;
+        let next = x + 1;
+        while (next < row.length) {
+          const value = row[next];
+          const nextKey = colored ? `rgb(${value.col[0]},${value.col[1]},${value.col[2]})` : "-";
+          if (nextKey !== key) break;
+          text += value.ch;
+          next += 1;
+        }
+        const fill = colored ? key : (config.invert ? "#111111" : escapeXml(config.fg));
+        svg += `<text x="${(x * charW).toFixed(2)}" y="${((y + 1) * lineH - fontPx * 0.2).toFixed(2)}" fill="${fill}">${escapeXml(text)}</text>`;
+        x = next;
+      }
+    }
+    svg += "</g></svg>";
+    downloadBlob(new Blob([svg], { type: "image/svg+xml;charset=utf-8" }), "wicked-ascii.svg");
+    notify("Vector SVG exported");
+  }, [notify]);
+
   const exportWallpaper = useCallback((targetWidth: number, targetHeight: number) => {
     const cells = liveCellsRef.current;
     const config = cfgRef.current;
@@ -2992,6 +3033,16 @@ export default function AsciiStudio() {
                 <button className="mini" type="button" title="Restore recommended quality settings" onClick={() => patch({ ...DEFAULT_STATE })}>Reset</button>
               </div>
 
+              <div className="group-label">Quick styles</div>
+              <div className="chipbar" style={{ marginBottom: 14 }}>
+                <button className="mini" type="button" title="Crisp black and white newsprint" onClick={() => patch({ enabled: ["fine"], dither: "sierra", colorMode: "off", invert: false, contrast: 1.3, posterize: 0, sharpness: 30, edgeMode: false })}>Newsprint</button>
+                <button className="mini" type="button" title="Classic terminal look" onClick={() => patch({ enabled: ["classic"], dither: "bayer4", colorMode: "off", fg: "#33ff66", bg: "#020604", contrast: 1.2, posterize: 0 })}>Terminal</button>
+                <button className="mini" type="button" title="Dense photographic detail" onClick={() => patch({ enabled: ["dense"], dither: "stucki", colorMode: "off", contrast: 1.25, sharpness: 40, supersample: 3, posterize: 0 })}>Photo</button>
+                <button className="mini" type="button" title="Neon poster colours" onClick={() => patch({ enabled: ["blocks", "classic"], dither: "floyd", colorMode: "truecolor", colorSource: "palette", palette: "neon", contrast: 1.3, posterize: 6 })}>Neon poster</button>
+                <button className="mini" type="button" title="Blueprint style" onClick={() => patch({ enabled: ["braille"], dither: "bayer8", colorMode: "truecolor", colorSource: "palette", palette: "ice", invert: true, contrast: 1.4, posterize: 8 })}>Blueprint</button>
+                <button className="mini" type="button" title="Minimal high-contrast poster" onClick={() => patch({ enabled: ["minimal"], dither: "burkes", colorMode: "off", contrast: 1.6, posterize: 4, sharpness: 20 })}>Minimal</button>
+              </div>
+
               <Slider label="Columns" value={cfg.width} min={16} max={320} onChange={(v) => patch({ width: v })} />
               <Slider label="Char aspect" value={Math.round(cfg.cellAspect * 100)} min={30} max={100} format={(v) => (v / 100).toFixed(2)} onChange={(v) => patch({ cellAspect: v / 100 })} />
               <Slider label="Brightness" value={Math.round(cfg.brightness * 100)} min={-60} max={60} onChange={(v) => patch({ brightness: v / 100 })} />
@@ -2999,6 +3050,7 @@ export default function AsciiStudio() {
               <Slider label="Gamma" value={Math.round(cfg.gamma * 100)} min={30} max={250} format={(v) => (v / 100).toFixed(2)} onChange={(v) => patch({ gamma: v / 100 })} />
 
               <div className="group-label" style={{ marginTop: 14 }}>Quality boost</div>
+              <Slider label="Posterize levels" value={cfg.posterize} min={0} max={16} format={(v) => (v < 2 ? "off" : String(v))} onChange={(v) => patch({ posterize: v })} />
               <Slider label="Sharpness / detail" value={cfg.sharpness} min={0} max={100} onChange={(v) => patch({ sharpness: v })} />
               <div className="row">
                 <label htmlFor="supersample">Super-sampling</label>
@@ -3028,6 +3080,9 @@ export default function AsciiStudio() {
                 <option value="none">None (clean)</option>
                 <option value="floyd">Floyd–Steinberg</option>
                 <option value="atkinson">Atkinson</option>
+                <option value="sierra">Sierra (smooth)</option>
+                <option value="burkes">Burkes (soft)</option>
+                <option value="stucki">Stucki (sharp)</option>
                 <option value="bayer4">Ordered 4×4</option>
                 <option value="bayer8">Ordered 8×8</option>
                 <option value="noise">Random noise</option>
@@ -3316,6 +3371,7 @@ export default function AsciiStudio() {
               <button className="btn primary" type="button" disabled={!hasText} onClick={() => void copyOutput()}>{copied ? "✓ Copied" : "⧉ Copy output"}</button>
               <button className="btn" type="button" disabled={!hasText} onClick={downloadCurrent}>↓ Download</button>
               <button className="btn icon" type="button" disabled={!hasText} title="Export the art as a PNG image" aria-label="Export PNG" onClick={exportPng}>▣ PNG</button>
+              <button className="btn icon" type="button" disabled={!hasText} title="Export scalable vector text as SVG" aria-label="Export SVG" onClick={exportSvg}>⌗ SVG</button>
               <button className="btn icon" type="button" disabled={!hasText} title="Export a 1920×1080 wallpaper" aria-label="Export HD wallpaper" onClick={() => exportWallpaper(1920, 1080)}>▣ HD</button>
               <button className="btn icon" type="button" disabled={!hasText} title="Export a 3840×2160 wallpaper" aria-label="Export 4K wallpaper" onClick={() => exportWallpaper(3840, 2160)}>▣ 4K</button>
               <button className="btn icon" type="button" disabled={!queue.length} title="Export all queued images as one HTML gallery" aria-label="Export gallery" onClick={() => void exportGallery()}>▤ Gallery</button>
