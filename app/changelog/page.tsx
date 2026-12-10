@@ -4,6 +4,17 @@ import "./changelog.css";
 
 const releases = [
   {
+    title: "ASCII 3D and Mermaid diagrams",
+    tag: "CREATIVE TOOLS",
+    body: "Two open-source-inspired renderers join the studio: animated 3D shapes made of characters, and Mermaid diagrams as portable ASCII art.",
+    items: [
+      "ASCII 3D Renderer draws rotating torus, sphere, cube and helix shapes with a software depth buffer and directional lighting — no WebGL or external library.",
+      "Live controls for shape, grid size, rotation axes, scale, light angle, character ramp, colours and FPS, with TXT/PNG export and portable projects.",
+      "Mermaid to ASCII converts flowchart and sequence diagram source into box-drawing art with examples, ASCII-only mode, padding controls, copy and project save.",
+      "Both workspaces are original browser implementations inspired by the shared open-source projects, avoiding heavy WASM or native toolchains.",
+    ],
+  },
+  {
     title: "ASCII Studio: finer control and better output",
     tag: "QUALITY",
     body: "More dithering algorithms, posterization, vector export and one-click looks for higher-quality ASCII art.",

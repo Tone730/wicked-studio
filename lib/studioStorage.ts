@@ -162,6 +162,8 @@ export function inferProjectHref(data: unknown): string | null {
     "wicked-eye-project": "/eye-lab",
     "wicked-glyph-project": "/glyph-lab",
     "wicked-open-data-project": "/open-data",
+    "wicked-ascii-3d-project": "/ascii-3d",
+    "wicked-mermaid-ascii-project": "/mermaid-ascii",
   };
   if (byFormat[format]) return byFormat[format];
   if (record.app === "Wicked ASCII") return "/ascii";

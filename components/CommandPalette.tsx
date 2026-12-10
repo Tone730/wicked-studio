@@ -35,6 +35,8 @@ const WORKSPACES: Action[] = [
   { id: "glyph-lab", label: "Glyph Motion Studio", href: "/glyph-lab", kind: "workspace" },
   { id: "cli", label: "Wicked CLI (Python)", href: "/cli", kind: "workspace" },
   { id: "open-data", label: "Open Data Studio", href: "/open-data", kind: "workspace" },
+  { id: "ascii-3d", label: "ASCII 3D Renderer", href: "/ascii-3d", kind: "workspace" },
+  { id: "mermaid-ascii", label: "Mermaid to ASCII", href: "/mermaid-ascii", kind: "workspace" },
   { id: "templates", label: "Templates", href: "/templates", kind: "workspace" },
   { id: "help", label: "Help", href: "/help", kind: "workspace" },
   { id: "changelog", label: "Changelog", href: "/changelog", kind: "workspace" },

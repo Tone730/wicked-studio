@@ -34,6 +34,8 @@ const paths = [
   "/glyph-lab",
   "/cli",
   "/open-data",
+  "/ascii-3d",
+  "/mermaid-ascii",
   "/templates",
   "/help",
   "/changelog",

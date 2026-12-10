@@ -71,6 +71,8 @@ const WORKSPACE_ROUTES = [
   "eye-lab",
   "glyph-lab",
   "open-data",
+  "ascii-3d",
+  "mermaid-ascii",
 ];
 
 const DOC_ROUTES = ["help", "changelog", "templates", "convert", "projects", "offline", "cli"];
@@ -388,6 +390,14 @@ check(openData.includes("usePendingProject(\"/open-data\""), "Open Data must res
 check(/wicked-open-data-project/.test(openData), "Open Data must save its own portable project format");
 check(openData.includes("commons.wikimedia.org") && openData.includes("images-api.nasa.gov") && openData.includes("api.github.com") && openData.includes("api.open-meteo.com"), "Open Data must use keyless public APIs");
 check(!/\bwindow\.(prompt|confirm|alert)\(/.test(openData), "Open Data must not use blocking browser dialogs");
+const ascii3d = text(path("app/ascii-3d/page.tsx"));
+check(ascii3d.includes("usePendingProject(\"/ascii-3d\""), "ASCII 3D must restore queued projects");
+check(/wicked-ascii-3d-project/.test(ascii3d) && ascii3d.includes("depth.fill"), "ASCII 3D must save projects and use a depth buffer");
+check(!/\bwindow\.(prompt|confirm|alert)\(/.test(ascii3d), "ASCII 3D must not use blocking browser dialogs");
+const mermaidAscii = text(path("app/mermaid-ascii/page.tsx"));
+check(mermaidAscii.includes("usePendingProject(\"/mermaid-ascii\""), "Mermaid ASCII must restore queued projects");
+check(/wicked-mermaid-ascii-project/.test(mermaidAscii) && mermaidAscii.includes("renderSequence"), "Mermaid ASCII must save projects and render diagrams");
+check(!/\bwindow\.(prompt|confirm|alert)\(/.test(mermaidAscii), "Mermaid ASCII must not use blocking browser dialogs");
 const cliSource = text(path("tools/wicked-cli/wicked_ascii.py"));
 check(cliSource.includes("animated") || cliSource.includes("--animate"), "CLI must support animation");
 check(cliSource.includes('"gif"') && cliSource.includes('"webp"') && cliSource.includes('"svg"'), "CLI must export GIF, WebP and SVG formats");

@@ -64,6 +64,8 @@ const guides = [
       { href: "/glyph-lab", label: "Glyph Motion Studio" },
       { href: "/cli", label: "Wicked CLI" },
       { href: "/open-data", label: "Open Data Studio" },
+      { href: "/ascii-3d", label: "ASCII 3D Renderer" },
+      { href: "/mermaid-ascii", label: "Mermaid to ASCII" },
       { href: "/convert", label: "Image Converter" },
       { href: "/offline", label: "Offline Status" },
     ],

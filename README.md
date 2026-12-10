@@ -66,6 +66,8 @@ All 28 routes are listed below and are reachable from the studio shell navigatio
 | `/glyph-lab` | Glyph Motion Studio — any image or camera frame as animated glyph art; exports PNG/JPG/WebP/SVG/TXT/HTML/WebM with an in-app gallery |
 | `/cli` | Wicked CLI — Python companion for batch ASCII, folder watching and animated GIF/WebP export |
 | `/open-data` | Open Data Studio — keyless public APIs (Wikimedia, NASA, Open Library, Hugging Face, GitHub, Wikipedia, Open-Meteo) |
+| `/ascii-3d` | ASCII 3D Renderer — rotating torus, sphere, cube and helix drawn as characters with depth and lighting |
+| `/mermaid-ascii` | Mermaid to ASCII — flowchart and sequence diagrams as portable box-drawing art |
 
 ### Studio, guides and help
 

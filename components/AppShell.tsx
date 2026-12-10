@@ -41,6 +41,8 @@ const workspaces = [
   { href: "/eye-lab", label: "Eye Studio" },
   { href: "/glyph-lab", label: "Glyph Motion" },
   { href: "/open-data", label: "Open Data" },
+  { href: "/ascii-3d", label: "ASCII 3D" },
+  { href: "/mermaid-ascii", label: "Mermaid ASCII" },
   { href: "/cli", label: "CLI" },
   { href: "/templates", label: "Templates" },
   { href: "/help", label: "Help" },

@@ -40,6 +40,8 @@ const SHELL_ROUTES = [
   "/glyph-lab",
   "/cli",
   "/open-data",
+  "/ascii-3d",
+  "/mermaid-ascii",
 ];
 
 const STATIC_ASSETS = [

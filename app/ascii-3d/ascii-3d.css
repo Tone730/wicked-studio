@@ -1,0 +1,28 @@
+.a3-intro{padding:8px 0 20px;max-width:1100px}
+.a3-intro h1{font-size:clamp(26px,5vw,44px);margin:8px 0;letter-spacing:-1.5px}
+.a3-intro h1 em{color:var(--violet-light);font-style:normal}
+.a3-intro p:not(.eyebrow){color:var(--label);line-height:1.6;max-width:740px}
+.a3-layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:start}
+.a3-panel,.a3-stage{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px;min-width:0}
+.a3-panel h2{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent-text);margin:16px 0 10px}
+.a3-panel h2:first-child{margin-top:0}
+.a3-shapes{display:flex;flex-wrap:wrap;gap:5px}
+.a3-shapes button{font-size:10px;padding:6px 8px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface-card);color:var(--text-soft);cursor:pointer}
+.a3-shapes button.active{border-color:var(--violet);background:var(--surface-selected)}
+.a3-field{display:grid;gap:5px;margin:11px 0;color:var(--label);font-size:11px}
+.a3-field span{display:flex;justify-content:space-between}
+.a3-field b{color:var(--text-soft)}
+.a3-field input[type=range]{width:100%;accent-color:var(--violet)}
+.a3-field input[type=text],.a3-field input[type=color]{width:100%;background:var(--surface-raised);color:var(--input-text);border:1px solid var(--border-strong);border-radius:var(--radius-sm);padding:6px}
+.a3-field input[type=color]{height:32px;padding:2px}
+.a3-play{width:100%;margin-top:12px}
+.a3-stage-head{display:flex;justify-content:space-between;margin-bottom:12px}
+.a3-stage-head strong{font-size:14px}
+.a3-stage-head span{font:10px var(--font-mono);color:var(--muted)}
+.a3-canvas-wrap{min-height:420px;display:grid;place-items:center;overflow:auto;background:#05040a;border:1px solid var(--border);border-radius:var(--radius);padding:10px}
+.a3-canvas-wrap canvas{max-width:100%;height:auto}
+.a3-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.a3-actions button{font-size:11px}
+.a3-status{font-size:11px;color:var(--muted);margin:10px 0 0;min-height:16px}
+button:focus-visible,input:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+@media(max-width:900px){.a3-layout{grid-template-columns:1fr}.a3-panel{order:2}.a3-stage{order:1}}

@@ -33,6 +33,8 @@ const tools=[
   {name:"Glyph Motion Studio",tag:"Generative",desc:"Turn any image or camera frame into animated glyph art with wave, ripple, glitch, swirl and ember motion, then export WebM.",href:"/glyph-lab",status:"Glyph studio ready"},
   {name:"Wicked CLI",tag:"Command line",desc:"Batch ASCII rendering, folder watching and animated GIF/WebP export from Python — no browser needed.",href:"/cli",status:"CLI ready"},
   {name:"Open Data Studio",tag:"Open sources",desc:"Search keyless public APIs — Wikimedia, NASA, Open Library, Hugging Face, GitHub, Wikipedia and Open-Meteo — and send results into your projects.",href:"/open-data",status:"Open data ready"},
+  {name:"ASCII 3D Renderer",tag:"Generative",desc:"Rotating 3D shapes drawn entirely as characters with depth buffering, lighting and animated exports.",href:"/ascii-3d",status:"3D ASCII ready"},
+  {name:"Mermaid → ASCII",tag:"Diagrams",desc:"Turn Mermaid flowchart and sequence diagram source into portable box-drawing ASCII art in your browser.",href:"/mermaid-ascii",status:"Diagram ready"},
   {name:"Templates",tag:"Library",desc:"Start from reusable templates and presets across Wicked Studio workspaces.",href:"/templates",status:"Browse templates"},
   {name:"Help & Docs",tag:"Support",desc:"Learn shortcuts, workflows, and troubleshooting for every studio tool.",href:"/help",status:"Open help"},
   {name:"Changelog",tag:"Updates",desc:"See what's new, fixed, and improved in Wicked Studio.",href:"/changelog",status:"View updates"},
