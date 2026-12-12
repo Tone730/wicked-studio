@@ -43,6 +43,7 @@ const SHELL_ROUTES = [
   "/ascii-3d",
   "/mermaid-ascii",
   "/video-ascii",
+  "/media-lab",
   "/creature-lab",
 ];
 
