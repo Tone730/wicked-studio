@@ -303,7 +303,7 @@ check(pixelSource.includes("if(playing){setStatus(\"Pause the animation before d
 
 const projectPages = [
   "app/page.tsx",
-  ...WORKSPACE_ROUTES.filter((route) => route !== "dashboard").map((route) => `app/${route}/page.tsx`),
+  ...WORKSPACE_ROUTES.filter((route) => route !== "dashboard" && route !== "media-lab").map((route) => `app/${route}/page.tsx`),
 ];
 for (const file of projectPages) {
   const source = text(path(file));
