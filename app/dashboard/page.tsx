@@ -35,6 +35,7 @@ const tools=[
   {name:"Open Data Studio",tag:"Open sources",desc:"Search keyless public APIs — Wikimedia, NASA, Open Library, Hugging Face, GitHub, Wikipedia and Open-Meteo — and send results into your projects.",href:"/open-data",status:"Open data ready"},
   {name:"ASCII 3D Renderer",tag:"Generative",desc:"Rotating 3D shapes drawn entirely as characters with depth buffering, lighting and animated exports.",href:"/ascii-3d",status:"3D ASCII ready"},
   {name:"Mermaid → ASCII",tag:"Diagrams",desc:"Turn Mermaid flowchart and sequence diagram source into portable box-drawing ASCII art in your browser.",href:"/mermaid-ascii",status:"Diagram ready"},
+  {name:"Media Lab",tag:"Video utilities",desc:"Extract numbered PNG frames, import and edit SRT subtitles, and render timed captions into a new WebM video locally.",href:"/media-lab",status:"Media utilities ready"},
   {name:"Video → ASCII",tag:"Animation",desc:"A focused video-to-ASCII converter with live playback, loop points, colour modes, frame capture and WebM export.",href:"/video-ascii",status:"Video converter ready"},
   {name:"Creature Lab",tag:"Generative",desc:"A procedural 3D spider drawn entirely as characters, with animated legs, spin, swing, pointer tracking and exports.",href:"/creature-lab",status:"Creature ready"},
   {name:"Templates",tag:"Library",desc:"Start from reusable templates and presets across Wicked Studio workspaces.",href:"/templates",status:"Browse templates"},
