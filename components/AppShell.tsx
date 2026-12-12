@@ -45,6 +45,7 @@ const workspaces = [
   { href: "/ascii-3d", label: "ASCII 3D" },
   { href: "/mermaid-ascii", label: "Mermaid ASCII" },
   { href: "/video-ascii", label: "Video ASCII" },
+  { href: "/media-lab", label: "Media Lab" },
   { href: "/creature-lab", label: "Creatures" },
   { href: "/cli", label: "CLI" },
   { href: "/templates", label: "Templates" },
